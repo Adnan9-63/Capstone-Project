@@ -107,9 +107,16 @@ d["title_key"] = d["k"] + "|" + d["release_year"].astype(str)
 d["director_known"] = d["director"].notna()
 d["cast_known"] = d["cast"].notna()
 
-cols = ["catalog_key", "platform", "type", "title", "release_year", "title_key", "title_missing", "title_damaged",
-        "country_known", "country_first", "origin_group", "india_any", "us_any", "age_rating_raw", "age_group",
-        "age_order", "runtime_min", "seasons", "n_genre_groups", "release_period", "period_order", "decade", "on_both", "director_known", "cast_known"]
+# clean embedded newlines in text fields so CSV loads cleanly in Power BI and SQL
+for text_col in ["title", "director", "cast", "country", "listed_in", "description"]:
+    d[text_col] = d[text_col].astype(object).where(d[text_col].notna(), np.nan)
+    mask = d[text_col].notna()
+    d.loc[mask, text_col] = d.loc[mask, text_col].astype(str).str.replace(r"[\r\n]+", " ", regex=True).str.strip()
+
+cols = ["catalog_key", "show_id", "platform", "type", "title", "release_year", "title_key", "title_missing", "title_damaged",
+        "director", "cast", "country", "country_known", "country_first", "origin_group", "india_any", "us_any",
+        "age_rating_raw", "age_group", "age_order", "duration", "runtime_min", "seasons", "listed_in", "n_genre_groups",
+        "release_period", "period_order", "decade", "on_both", "director_known", "cast_known", "description"]
 d[cols].to_csv(f"{OUT}/catalog_titles.csv", index=False)
 g.to_csv(f"{OUT}/catalog_genres.csv", index=False)
 gg.to_csv(f"{OUT}/catalog_genre_groups.csv", index=False)

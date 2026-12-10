@@ -141,6 +141,7 @@ Script: `src/clean_catalog.py`. Rows in file: {num(L['rows_in_file'])}.
 | Titles turned into dates (probably by Excel) | {L['titles_damaged_into_dates']} rows kept and flagged (`title_damaged`), not restored. Two of them look like "22-Jul" and "15-Aug". |
 | Runtime in the rating column | {L['rating_cells_with_runtime_fixed']} Netflix rows fixed (value moved to duration) |
 | Repeated rows (same platform, type, title ignoring case and punctuation, year) | {L['repeated_rows_removed']} removed, first kept. Examples: {', '.join(f'{t} ({y})' for _, t, y in L['repeated_rows_examples'][:4])} |
+| Newlines inside text fields | Stripped embedded `\r`/`\n` inside `title`, `director`, `cast`, `country`, `listed_in`, `description` so CSV rows do not split across lines in Power BI or SQL |
 | Rows after cleaning | {num(L['rows_after_cleaning'])}: Netflix {num(f['Netflix|Movie'])} movies + {num(f['Netflix|TV Show'])} TV; Prime Video {num(f['Prime Video|Movie'])} movies + {num(f['Prime Video|TV Show'])} TV |
 | Runtime and seasons | parsed from "113 min" and "2 Seasons" into `runtime_min` and `seasons` |
 | Country | first listed country in `country_first`; `origin_group` = India / United States / Other / Unknown; only reliable for Netflix |
@@ -173,9 +174,9 @@ chk = [
 chk_md = "\n".join(f"| {a} | {b} |" for a, b in chk)
 pbi = f"""# Power BI dashboard guide
 
-Owner: Md. Adnan. Build the dashboard from the files in `data/processed/`. Save the .pbix and screenshots in this folder.
+Owner: Md. Adnan. Build the dashboard from the files in `data/processed/`. Assets included in this folder: `dashboard_preview.html` (interactive 7-page dashboard), `measures.dax`, `queries.m`, `theme.json`, and `screenshots/`.
 
-## 1. Load these files (Get data > Text/CSV)
+## 1. Load these files (Get data > Text/CSV or paste `powerbi/queries.m`)
 Rename the tables as shown.
 
 | File | Table name |
@@ -185,7 +186,7 @@ Rename the tables as shown.
 | titles.csv | imdb_titles |
 | genres.csv | imdb_genres |
 
-In Power Query, check these types: release_year, runtime_min, seasons, decade, period_order, age_order are numbers; the True/False columns are True/False; imdb is a decimal number.
+In Power Query, check these types: release_year, runtime_min, seasons, decade, period_order, age_order are numbers; the True/False columns are True/False; imdb is a decimal number. Always enable CSV quote/newline handling (`QuoteStyle.Csv`) or load `catalog_titles.csv` where embedded newlines are already cleaned.
 
 ## 2. Relationships (Model view)
 - catalog_titles[catalog_key] (one) to catalog_genre_groups[catalog_key] (many), filter direction single (titles filter genres).
@@ -197,7 +198,7 @@ In Power Query, check these types: release_year, runtime_min, seasons, decade, p
 - catalog_titles[release_period]: Sort by column > period_order. Same for imdb_titles[release_period].
 - catalog_titles[age_group]: Sort by column > age_order.
 
-## 4. Measures (New measure)
+## 4. Measures (New measure — full list in `powerbi/measures.dax`)
 ```
 Titles = COUNTROWS(catalog_titles)
 Movies = CALCULATE([Titles], catalog_titles[type] = "Movie")
@@ -223,8 +224,7 @@ Format shares as percentages.
 | 4 Age ratings | 100% stacked bar: axis platform, legend age_group, filter type. Note on the page that the scales differ and were mapped. |
 | 5 Runtime and seasons | Box-style view: histogram of runtime_min by platform (movies), card Median Movie Runtime, table of seasons share. |
 | 6 Ratings (IMDb file) | Cards Rated Titles, Median IMDb, Share 7 Plus by platform. Column chart Median IMDb by release_period. Histogram of imdb. Label: "source: IMDb file". |
-| 7 Data notes | Text box: snapshot early 2021, Prime country blank for most titles, genre and age mapping, flagged titles. |
-Optional page: Netflix origin (India / United States / Other / Unknown by type). Filter platform = Netflix and say that Prime is not shown because its country is blank.
+| 7 Data notes | Text box: snapshot early 2021, Prime country blank for most titles (so Netflix origin is shown as a bar chart instead of an org-blocked Bing Map), genre and age mapping, flagged titles. |
 
 ## 6. Check your numbers (before you freeze)
 These come from the Python scripts. The dashboard should show the same values.

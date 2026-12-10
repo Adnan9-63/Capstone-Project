@@ -17,50 +17,43 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background: var(--bg); color: var(--text-primary); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-  
-  /* PBI Header */
-  header { background: #1E293B; color: #FFF; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+  header { background: #1E293B; color: #FFF; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
   .header-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   .pbi-badge { background: #F59E0B; color: #000; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
   .header-meta { font-size: 12px; color: #94A3B8; }
 
-  /* Controls / Slicers Bar */
   .slicer-bar { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 8px 24px; display: flex; gap: 24px; align-items: center; font-size: 13px; }
   .slicer-group { display: flex; align-items: center; gap: 8px; }
   .slicer-label { font-weight: 600; color: var(--text-secondary); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
   select { padding: 4px 10px; border-radius: 4px; border: 1px solid #CBD5E1; font-size: 12px; outline: none; background: #FFF; cursor: pointer; }
 
-  /* Main Workspace */
-  main { flex: 1; padding: 20px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-  .page-container { display: none; flex-direction: column; gap: 16px; }
+  main { flex: 1; padding: 18px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .page-container { display: none; flex-direction: column; gap: 14px; height: 100%; }
   .page-container.active { display: flex; }
 
-  /* Cards Row */
-  .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .kpi-card { background: var(--card-bg); border-radius: 8px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-  .kpi-title { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 500; }
+  .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi-card { background: var(--card-bg); border-radius: 8px; padding: 14px 16px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .kpi-title { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600; letter-spacing: 0.3px; }
   .kpi-values { display: flex; justify-content: space-between; align-items: baseline; }
-  .kpi-val { font-size: 24px; font-weight: 700; }
+  .kpi-val { font-size: 22px; font-weight: 700; }
   .kpi-sub { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
   .val-netflix { color: var(--netflix); }
   .val-prime { color: var(--prime); }
 
-  /* Visuals Grid */
-  .visuals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .visual-card { background: var(--card-bg); border-radius: 8px; padding: 16px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; min-height: 320px; }
+  .visuals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+  .visual-card { background: var(--card-bg); border-radius: 8px; padding: 14px 16px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; min-height: 280px; }
   .visual-card.full-width { grid-column: span 2; }
-  .visual-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .visual-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .visual-source { font-size: 10px; color: var(--text-secondary); font-weight: normal; background: #F1F5F9; padding: 2px 6px; border-radius: 3px; }
-  .chart-wrapper { flex: 1; position: relative; }
+  .chart-wrapper { flex: 1; position: relative; min-height: 220px; }
 
-  /* Table styling */
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
   th { background: #F8FAFC; color: var(--text-secondary); font-weight: 600; }
 
-  /* PBI Bottom Page Tabs */
-  .tab-bar { background: #FFFFFF; border-top: 1px solid var(--border); display: flex; padding: 0 12px; overflow-x: auto; box-shadow: 0 -2px 4px rgba(0,0,0,0.02); }
-  .tab-btn { background: none; border: none; padding: 12px 18px; font-size: 12px; color: var(--text-secondary); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  .tab-bar { background: #FFFFFF; border-top: 1px solid var(--border); display: flex; padding: 0 12px; overflow-x: auto; }
+  .tab-btn { background: none; border: none; padding: 11px 16px; font-size: 12px; color: var(--text-secondary); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
   .tab-btn:hover { color: var(--text-primary); background: #F8FAFC; }
   .tab-btn.active { color: #0284C7; font-weight: 600; border-bottom-color: #0284C7; background: #F0F9FF; }
 </style>
@@ -93,46 +86,45 @@
     </select>
   </div>
   <div style="margin-left: auto; font-size: 11px; color: #64748B;">
-    Early-2021 Kaggle Snapshot | Verified Data
+    Early-2021 Snapshot | Source A (IMDb) & Source D (Combined Catalog) Kept Separate
   </div>
 </div>
 
 <main>
-
   <!-- PAGE 1: OVERVIEW -->
   <div id="page1" class="page-container active">
     <div class="cards-grid">
       <div class="kpi-card">
-        <div class="kpi-title">TOTAL TITLES (CATALOG)</div>
+        <div class="kpi-title">TOTAL TITLES (CLEANED CATALOG)</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">8,797</span>
-          <span class="kpi-val val-prime">9,658</span>
+          <span class="kpi-val val-netflix" id="p1_nf_titles">-</span>
+          <span class="kpi-val val-prime" id="p1_pv_titles">-</span>
         </div>
-        <div class="kpi-sub">Netflix vs Prime Video (+9.8% larger)</div>
+        <div class="kpi-sub">Netflix vs Prime Video (20 duplicate rows removed)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-title">MOVIE SHARE</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">70%</span>
-          <span class="kpi-val val-prime">81%</span>
+          <span class="kpi-val val-netflix" id="p1_nf_mshare">-</span>
+          <span class="kpi-val val-prime" id="p1_pv_mshare">-</span>
         </div>
-        <div class="kpi-sub">Prime catalog is more movie-heavy</div>
+        <div class="kpi-sub">Prime catalog has higher movie proportion</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-title">MEDIAN RELEASE YEAR</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">2017</span>
-          <span class="kpi-val val-prime">2016</span>
+          <span class="kpi-val val-netflix" id="p1_nf_year">-</span>
+          <span class="kpi-val val-prime" id="p1_pv_year">-</span>
         </div>
-        <div class="kpi-sub">Netflix titles are slightly newer</div>
+        <div class="kpi-sub">Netflix titles are somewhat newer</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">TITLES FROM 2015 ONWARDS</div>
+        <div class="kpi-title">TITLES RELEASED 2015+</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">71%</span>
-          <span class="kpi-val val-prime">56%</span>
+          <span class="kpi-val val-netflix" id="p1_nf_2015">-</span>
+          <span class="kpi-val val-prime" id="p1_pv_2015">-</span>
         </div>
-        <div class="kpi-sub">Netflix has much higher recent title density</div>
+        <div class="kpi-sub">Recency concentration</div>
       </div>
     </div>
 
@@ -140,14 +132,14 @@
       <div class="visual-card">
         <div class="visual-title">
           <span>Catalog Composition (Movies vs TV Shows)</span>
-          <span class="visual-source">Source D: Combined_Dataset.csv</span>
+          <span class="visual-source">Source D: catalog_titles.csv</span>
         </div>
         <div class="chart-wrapper"><canvas id="chart1_mix"></canvas></div>
       </div>
       <div class="visual-card">
         <div class="visual-title">
-          <span>Release Periods Distribution</span>
-          <span class="visual-source">Source D: Combined_Dataset.csv</span>
+          <span>Release Periods Distribution (% of platform)</span>
+          <span class="visual-source">Source D: catalog_titles.csv</span>
         </div>
         <div class="chart-wrapper"><canvas id="chart1_period"></canvas></div>
       </div>
@@ -157,35 +149,35 @@
   <!-- PAGE 2: CONTENT MIX & YEARS -->
   <div id="page2" class="page-container">
     <div class="visuals-grid">
-      <div class="visual-card full-width">
+      <div class="visual-card full-width" style="min-height: 250px;">
         <div class="visual-title">
           <span>Title Release Year Timeline (1980 - 2021)</span>
-          <span class="visual-source">Source D: Combined_Dataset.csv</span>
+          <span class="visual-source">Source D: catalog_titles.csv</span>
         </div>
         <div class="chart-wrapper"><canvas id="chart2_timeline"></canvas></div>
       </div>
       <div class="visual-card">
         <div class="visual-title">
-          <span>Breakdown by Decades</span>
-          <span class="visual-source">Source D: Combined_Dataset.csv</span>
+          <span>Title Count by Decade</span>
+          <span class="visual-source">Source D: catalog_titles.csv</span>
         </div>
         <div class="chart-wrapper"><canvas id="chart2_decades"></canvas></div>
       </div>
       <div class="visual-card">
         <div class="visual-title">
-          <span>Key Metrics Summary</span>
-          <span class="visual-source">Verification Table</span>
+          <span>Verified Catalog Summary Table</span>
+          <span class="visual-source">Matches Python & SQL</span>
         </div>
         <table>
           <thead>
-            <tr><th>Metric</th><th>Netflix</th><th>Prime Video</th><th>Difference</th></tr>
+            <tr><th>Metric</th><th>Netflix</th><th>Prime Video</th><th>Note</th></tr>
           </thead>
           <tbody>
-            <tr><td>Total Titles</td><td>8,797</td><td>9,658</td><td>Prime +861</td></tr>
-            <tr><td>Movies</td><td>6,124 (69.6%)</td><td>7,804 (80.8%)</td><td>Prime +1,680</td></tr>
-            <tr><td>TV Shows</td><td>2,673 (30.4%)</td><td>1,854 (19.2%)</td><td>Netflix +819</td></tr>
-            <tr><td>Median Release Year</td><td>2017</td><td>2016</td><td>Netflix +1 yr</td></tr>
-            <tr><td>Titles 2015+</td><td>71.0%</td><td>56.0%</td><td>Netflix +15.0 pts</td></tr>
+            <tr><td>Cleaned Titles</td><td>8,797</td><td>9,658</td><td>18,455 total</td></tr>
+            <tr><td>Movies</td><td>6,124 (69.6%)</td><td>7,804 (80.8%)</td><td>Cramer's V = 0.13</td></tr>
+            <tr><td>TV Shows</td><td>2,673 (30.4%)</td><td>1,854 (19.2%)</td><td>Netflix +819 shows</td></tr>
+            <tr><td>Median Release Year</td><td>2017</td><td>2016</td><td>r = 0.08</td></tr>
+            <tr><td>Released 2015 or later</td><td>70.6%</td><td>56.0%</td><td>+14.6 pts Netflix</td></tr>
           </tbody>
         </table>
       </div>
@@ -196,8 +188,8 @@
   <div id="page3" class="page-container">
     <div class="visual-card full-width" style="min-height: 440px;">
       <div class="visual-title">
-        <span>Genre Share of Catalog (13 Standardized Groups)</span>
-        <span class="visual-source">Source D: Combined_Dataset.csv & data/mappings/genre_mapping.csv</span>
+        <span>Genre Share of Titles (% across 13 Standardized Genre Groups)</span>
+        <span class="visual-source">Source D: catalog_genre_groups.csv (excludes 'Other / not a genre')</span>
       </div>
       <div class="chart-wrapper"><canvas id="chart3_genres"></canvas></div>
     </div>
@@ -208,23 +200,22 @@
     <div class="visuals-grid">
       <div class="visual-card">
         <div class="visual-title">
-          <span>Movie Age Rating Mix</span>
-          <span class="visual-source">Mapped to 4 Groups</span>
+          <span>Age Rating Distribution (% by Platform)</span>
+          <span class="visual-source">Source D: age_rating_mapping.csv</span>
         </div>
-        <div class="chart-wrapper"><canvas id="chart4_movies"></canvas></div>
+        <div class="chart-wrapper"><canvas id="chart4_bar"></canvas></div>
       </div>
       <div class="visual-card">
         <div class="visual-title">
-          <span>TV Show Age Rating Mix</span>
-          <span class="visual-source">Mapped to 4 Groups</span>
+          <span>Netflix vs Prime: Movie & TV Adult Share</span>
+          <span class="visual-source">Cramer's V: 0.22 (Movies), 0.32 (TV)</span>
         </div>
-        <div class="chart-wrapper"><canvas id="chart4_tv"></canvas></div>
+        <div class="chart-wrapper"><canvas id="chart4_compare"></canvas></div>
       </div>
       <div class="visual-card full-width" style="min-height: auto;">
-        <div class="visual-title"><span>Age Rating Key Findings</span></div>
-        <p style="font-size: 13px; line-height: 1.6; color: #334155;">
-          • <strong>Adult Content Dominance on Netflix:</strong> 47% of Netflix movies and 43% of Netflix TV shows are adult-rated, compared to only 27% and 12% on Prime Video.<br>
-          • <strong>Rating Scale Mapping:</strong> Netflix uses TV-MA, R, NC-17, whereas Prime Video uses 18+, 16+, 13+. All were standardized into: Kids & all ages, Teen & parental guidance, Adult, Not rated.
+        <div class="visual-title"><span>Standardized Age Rating Mapping Note</span></div>
+        <p style="font-size: 12px; line-height: 1.5; color: #334155;">
+          Netflix uses TV/MPAA codes (TV-MA, TV-14, R, PG-13), while Prime Video mostly uses numeric tiers (18+, 16+, 13+, 7+, ALL). Both were mapped into 4 common groups: <strong>Kids and all ages</strong>, <strong>Teen and parental guidance</strong>, <strong>Adult</strong>, and <strong>Not rated</strong>. Among movies, 46.7% of Netflix titles vs 27.1% of Prime titles are Adult-rated; among TV shows, 42.9% vs 12.0%.
         </p>
       </div>
     </div>
@@ -239,40 +230,40 @@
           <span class="kpi-val val-netflix">98 min</span>
           <span class="kpi-val val-prime">91 min</span>
         </div>
-        <div class="kpi-sub">Netflix movies are 7 min longer on median</div>
+        <div class="kpi-sub">Netflix movies 7 min longer (r = 0.20)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">AVERAGE RUNTIME</div>
+        <div class="kpi-title">MEAN MOVIE RUNTIME</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">99.5 min</span>
+          <span class="kpi-val val-netflix">99.6 min</span>
           <span class="kpi-val val-prime">91.3 min</span>
         </div>
-        <div class="kpi-sub">Effect size r = 0.20 (small to moderate)</div>
+        <div class="kpi-sub">IQR: 87-114 (NF) vs 75-106 (Prime)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">1-SEASON TV SHOWS</div>
+        <div class="kpi-title">ONE-SEASON TV SHOWS</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">67%</span>
-          <span class="kpi-val val-prime">72%</span>
+          <span class="kpi-val val-netflix">67.0%</span>
+          <span class="kpi-val val-prime">72.4%</span>
         </div>
-        <div class="kpi-sub">Most TV series on both have only 1 season</div>
+        <div class="kpi-sub">Most series on both have 1 season</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">SERIES WITH 3+ SEASONS</div>
+        <div class="kpi-title">TV SHOWS WITH 3+ SEASONS</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">17%</span>
-          <span class="kpi-val val-prime">14%</span>
+          <span class="kpi-val val-netflix">17.1%</span>
+          <span class="kpi-val val-prime">15.3%</span>
         </div>
-        <div class="kpi-sub">Long-running shows are rare on both</div>
+        <div class="kpi-sub">Tiny difference (r = 0.05)</div>
       </div>
     </div>
     <div class="visuals-grid">
       <div class="visual-card">
-        <div class="visual-title"><span>Movie Duration Distribution</span><span class="visual-source">runtime_min</span></div>
+        <div class="visual-title"><span>Movie Runtime Distribution (% of movies)</span><span class="visual-source">Source D: runtime_min</span></div>
         <div class="chart-wrapper"><canvas id="chart5_runtime"></canvas></div>
       </div>
       <div class="visual-card">
-        <div class="visual-title"><span>TV Shows by Season Count</span><span class="visual-source">seasons</span></div>
+        <div class="visual-title"><span>TV Show Season Counts (% of TV shows)</span><span class="visual-source">Source D: seasons</span></div>
         <div class="chart-wrapper"><canvas id="chart5_seasons"></canvas></div>
       </div>
     </div>
@@ -282,68 +273,74 @@
   <div id="page6" class="page-container">
     <div class="cards-grid">
       <div class="kpi-card">
-        <div class="kpi-title">RATED TITLES (IMDb)</div>
+        <div class="kpi-title">RATED MOVIES (IMDb)</div>
         <div class="kpi-values">
           <span class="kpi-val val-netflix">2,725</span>
           <span class="kpi-val val-prime">12,301</span>
         </div>
-        <div class="kpi-sub">Source A (Movies only)</div>
+        <div class="kpi-sub">Source A: ott_cleaned.csv (Movies only)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">MEDIAN IMDb RATING</div>
+        <div class="kpi-title">MEDIAN / MEAN IMDb</div>
         <div class="kpi-values">
-          <span class="kpi-val val-netflix">6.3</span>
-          <span class="kpi-val val-prime">6.0</span>
+          <span class="kpi-val val-netflix">6.3 / 6.23</span>
+          <span class="kpi-val val-prime">6.0 / 5.82</span>
         </div>
-        <div class="kpi-sub">Difference: +0.3 in favor of Netflix</div>
+        <div class="kpi-sub">Small effect (rank-biserial r = 0.18)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">SHARE RATED 7.0 OR HIGHER</div>
+        <div class="kpi-title">RATED 7.0 OR HIGHER</div>
         <div class="kpi-values">
           <span class="kpi-val val-netflix">27.3%</span>
           <span class="kpi-val val-prime">20.7%</span>
         </div>
-        <div class="kpi-sub">Quality cutoff benchmark</div>
+        <div class="kpi-sub">Advantage holds across cut-offs 6.0-8.0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-title">SHARE RATED BELOW 5.0</div>
+        <div class="kpi-title">LOW-RATED TAIL (&lt; 5.0)</div>
         <div class="kpi-values">
           <span class="kpi-val val-netflix">12.0%</span>
           <span class="kpi-val val-prime">24.3%</span>
         </div>
-        <div class="kpi-sub">Prime has 2x the proportion of low-rated titles</div>
+        <div class="kpi-sub">Prime has 2x share of movies below 5.0</div>
       </div>
     </div>
     <div class="visuals-grid">
       <div class="visual-card">
-        <div class="visual-title"><span>IMDb Rating Distribution Overlay</span><span class="visual-source">Source A: ott_cleaned.csv</span></div>
+        <div class="visual-title"><span>IMDb Rating Distribution (0.5-pt bins, % of rated)</span><span class="visual-source">Source A: titles.csv</span></div>
         <div class="chart-wrapper"><canvas id="chart6_imdb_dist"></canvas></div>
       </div>
       <div class="visual-card">
-        <div class="visual-title"><span>Median IMDb by Release Period</span><span class="visual-source">Holds across every era</span></div>
+        <div class="visual-title"><span>Median IMDb by Genre (Common Genres)</span><span class="visual-source">Holm-corrected comparison</span></div>
         <div class="chart-wrapper"><canvas id="chart6_era"></canvas></div>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 7: DATA NOTES -->
+  <!-- PAGE 7: ORIGIN & DATA NOTES -->
   <div id="page7" class="page-container">
-    <div class="visual-card full-width">
-      <div class="visual-title"><span>Project Scope & Analytical Boundaries</span></div>
-      <div style="font-size: 13px; line-height: 1.8; color: #334155;">
-        <p><strong>1. Two Separate Data Sources:</strong><br>
-        • <strong>Source A (Ratings):</strong> <code>data/raw/ott_cleaned.csv</code> — 15,364 movies with IMDb ratings (movies only).<br>
-        • <strong>Source D (Catalog):</strong> <code>data/raw/Combined_Dataset.csv</code> — 18,455 titles (movies + TV shows) with type, country, age rating, genre, runtime. No IMDb ratings.</p>
-        <br>
-        <p><strong>2. Country Data & Origin:</strong><br>
-        Prime Video country is blank for 93% of titles. Therefore, country/origin analysis is performed for Netflix only (16% India, 42% US, 42% Other).</p>
-        <br>
-        <p><strong>3. Temporal Context:</strong><br>
-        Snapshots are from early 2021 and do not reflect current catalog additions or modern price tiers.</p>
+    <div class="visuals-grid">
+      <div class="visual-card">
+        <div class="visual-title">
+          <span>Netflix Origin Share (First Listed Country, % of titles)</span>
+          <span class="visual-source">Netflix only — Prime is 93% blank</span>
+        </div>
+        <div class="chart-wrapper"><canvas id="chart7_origin"></canvas></div>
+      </div>
+      <div class="visual-card">
+        <div class="visual-title"><span>Scope, Cleaning & Visual Design Decisions</span></div>
+        <div style="font-size: 12px; line-height: 1.65; color: #334155;">
+          <p><strong>1. Two Separate Data Sources:</strong><br>
+          • <strong>Source A (<code>ott_cleaned.csv</code>):</strong> 15,364 unique movies with IMDb ratings (no TV shows).<br>
+          • <strong>Source D (<code>Combined_Dataset.csv</code>):</strong> 18,455 cleaned titles (20 duplicates removed) with catalog attributes including <code>description</code>, <code>director</code>, <code>cast</code>, <code>duration</code>, <code>listed_in</code>, and no IMDb ratings.</p>
+          <p style="margin-top:8px;"><strong>2. Why Map Visuals Were Replaced:</strong><br>
+          Bing Maps require tenant admin enablement on org accounts and mislead on Prime Video because <strong>93.0% of Prime titles have blank country</strong> (672 known of 9,658). Origin analysis is shown here for Netflix only (90.6% country coverage).</p>
+          <p style="margin-top:8px;"><strong>3. Exploratory Title-Year Link (Netflix only):</strong><br>
+          2,135 Netflix movies matched across Source A and D: India (n=427, median 6.4) vs US (n=774, median 6.3) showed no clear IMDb difference (p = 0.47).</p>
+        </div>
       </div>
     </div>
   </div>
-
 </main>
 
 <div class="tab-bar">
@@ -353,17 +350,31 @@
   <button class="tab-btn" onclick="switchPage(4)">4. Age Ratings</button>
   <button class="tab-btn" onclick="switchPage(5)">5. Runtime & Seasons</button>
   <button class="tab-btn" onclick="switchPage(6)">6. IMDb Ratings</button>
-  <button class="tab-btn" onclick="switchPage(7)">7. Data Notes</button>
+  <button class="tab-btn" onclick="switchPage(7)">7. Origin & Data Notes</button>
 </div>
 
 <script>
+const D = {"kpis": {"All|All": {"titles": 18455, "movies": 13928, "tv_shows": 4527, "movie_share": 75.5, "median_year": 2017, "share_2015_plus": 63.0, "median_runtime": 94.0, "mean_runtime": 94.9}, "All|Movie": {"titles": 13928, "movies": 13928, "tv_shows": 0, "movie_share": 100.0, "median_year": 2016, "share_2015_plus": 58.5, "median_runtime": 94.0, "mean_runtime": 94.9}, "All|TV Show": {"titles": 4527, "movies": 0, "tv_shows": 4527, "movie_share": 0.0, "median_year": 2018, "share_2015_plus": 76.9, "median_runtime": null, "mean_runtime": null}, "Netflix|All": {"titles": 8797, "movies": 6124, "tv_shows": 2673, "movie_share": 69.6, "median_year": 2017, "share_2015_plus": 70.6, "median_runtime": 98.0, "mean_runtime": 99.6}, "Netflix|Movie": {"titles": 6124, "movies": 6124, "tv_shows": 0, "movie_share": 100.0, "median_year": 2016, "share_2015_plus": 65.5, "median_runtime": 98.0, "mean_runtime": 99.6}, "Netflix|TV Show": {"titles": 2673, "movies": 0, "tv_shows": 2673, "movie_share": 0.0, "median_year": 2018, "share_2015_plus": 82.2, "median_runtime": null, "mean_runtime": null}, "Prime Video|All": {"titles": 9658, "movies": 7804, "tv_shows": 1854, "movie_share": 80.8, "median_year": 2016, "share_2015_plus": 56.0, "median_runtime": 91.0, "mean_runtime": 91.3}, "Prime Video|Movie": {"titles": 7804, "movies": 7804, "tv_shows": 0, "movie_share": 100.0, "median_year": 2015, "share_2015_plus": 52.9, "median_runtime": 91.0, "mean_runtime": 91.3}, "Prime Video|TV Show": {"titles": 1854, "movies": 0, "tv_shows": 1854, "movie_share": 0.0, "median_year": 2017, "share_2015_plus": 69.4, "median_runtime": null, "mean_runtime": null}}, "periods": {"All": {"Netflix": [1.4, 4.6, 9.2, 84.8], "Prime Video": [8.4, 9.1, 12.3, 70.2]}, "Movie": {"Netflix": [1.8, 5.9, 11.0, 81.2], "Prime Video": [10.1, 10.3, 12.9, 66.8]}, "TV Show": {"Netflix": [0.3, 1.5, 5.0, 93.2], "Prime Video": [1.7, 3.9, 9.5, 84.8]}}, "timeline": {"years": ["1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021"], "All": {"Netflix": [11, 13, 17, 11, 12, 9, 13, 8, 18, 16, 22, 17, 23, 28, 22, 25, 24, 38, 36, 39, 37, 45, 50, 61, 64, 80, 96, 88, 136, 152, 193, 185, 237, 288, 351, 560, 902, 1031, 1144, 1028, 953, 592], "Prime Video": [25, 22, 17, 17, 28, 28, 40, 32, 44, 45, 40, 45, 56, 57, 63, 72, 62, 59, 59, 64, 81, 82, 92, 81, 103, 111, 138, 176, 171, 149, 186, 252, 252, 289, 391, 378, 521, 562, 623, 928, 960, 1441]}, "Movie": {"Netflix": [11, 12, 17, 11, 12, 8, 11, 8, 16, 15, 19, 16, 20, 24, 20, 23, 21, 34, 32, 32, 33, 40, 43, 51, 55, 67, 82, 74, 113, 118, 153, 145, 173, 225, 263, 398, 658, 766, 766, 632, 517, 277], "Prime Video": [25, 19, 17, 16, 25, 26, 36, 31, 42, 39, 36, 42, 52, 54, 60, 62, 60, 53, 52, 55, 72, 73, 83, 68, 89, 90, 120, 157, 138, 117, 152, 212, 197, 227, 295, 282, 402, 404, 438, 729, 734, 1138]}, "TV Show": {"Netflix": [0, 1, 0, 0, 0, 1, 2, 0, 2, 1, 3, 1, 3, 4, 2, 2, 3, 4, 4, 7, 4, 5, 7, 10, 9, 13, 14, 14, 23, 34, 40, 40, 64, 63, 88, 162, 244, 265, 378, 396, 436, 315], "Prime Video": [0, 3, 0, 1, 3, 2, 4, 1, 2, 6, 4, 3, 4, 3, 3, 10, 2, 6, 7, 9, 9, 9, 9, 13, 14, 21, 18, 19, 33, 32, 34, 40, 55, 62, 96, 96, 119, 158, 185, 199, 226, 303]}}, "decades": {"All": {"Netflix": [122, 128, 274, 809, 5919, 1545], "Prime Video": [816, 298, 577, 1184, 4382, 2401]}, "Movie": {"Netflix": [113, 121, 241, 676, 4179, 794], "Prime Video": [785, 276, 526, 1007, 3338, 1872]}, "TV Show": {"Netflix": [9, 7, 33, 133, 1740, 751], "Prime Video": [31, 22, 51, 177, 1044, 529]}}, "genres": {"All": {"labels": ["Drama", "Comedy", "Action & Adventure", "Thriller, Crime & Mystery", "Kids, Family & Teen", "Documentary & Factual", "Romance", "Horror", "Reality, Talk & Stand-up", "Animation & Anime", "Sci-Fi & Fantasy", "Music & Concerts", "Sports & Fitness"], "Netflix": [36.2, 25.6, 11.7, 13.2, 13.2, 14.4, 11.2, 4.9, 7.4, 2.8, 3.7, 4.3, 2.5], "Prime Video": [38.1, 21.7, 17.9, 15.5, 12.1, 10.3, 7.0, 9.0, 1.7, 6.2, 5.2, 1.6, 2.5]}, "Movie": {"labels": ["Drama", "Comedy", "Action & Adventure", "Thriller, Crime & Mystery", "Documentary & Factual", "Kids, Family & Teen", "Romance", "Horror", "Sci-Fi & Fantasy", "Music & Concerts", "Sports & Fitness", "Reality, Talk & Stand-up", "Animation & Anime"], "Netflix": [39.5, 27.3, 14.0, 9.4, 14.2, 10.5, 10.1, 5.8, 4.0, 6.1, 3.6, 5.6, 1.1], "Prime Video": [41.0, 23.3, 20.0, 17.7, 8.7, 9.6, 7.6, 10.8, 5.5, 1.9, 2.3, 0.0, 3.8]}, "TV Show": {"labels": ["Drama", "Kids, Family & Teen", "Comedy", "Documentary & Factual", "Thriller, Crime & Mystery", "Animation & Anime", "Reality, Talk & Stand-up", "Romance", "Action & Adventure", "Sci-Fi & Fantasy", "Horror", "Sports & Fitness", "Music & Concerts"], "Netflix": [28.4, 19.3, 21.7, 14.9, 21.8, 6.6, 11.6, 13.8, 6.3, 3.1, 2.8, 0.0, 0.0], "Prime Video": [25.9, 22.5, 15.0, 16.9, 6.5, 16.6, 8.8, 4.4, 9.0, 4.0, 1.6, 3.5, 0.3]}}, "ages": {"All": {"Netflix": [10.3, 43.2, 45.5, 1.0], "Prime Video": [20.1, 48.5, 24.2, 7.2]}, "Movie": {"Netflix": [7.2, 44.8, 46.7, 1.3], "Prime Video": [17.5, 48.3, 27.1, 7.2]}, "TV Show": {"Netflix": [17.4, 39.4, 42.9, 0.3], "Prime Video": [30.8, 49.6, 12.0, 7.6]}}, "runtime": {"labels": ["< 60 min", "60-89 min", "90-119 min", "120-149 min", "150+ min"], "Netflix": [7.5, 22.6, 50.4, 15.3, 4.3], "Prime Video": [16.1, 29.5, 39.6, 10.6, 4.1]}, "seasons": {"labels": ["1 Season", "2 Seasons", "3-5 Seasons", "6+ Seasons"], "Netflix": [67.0, 15.9, 13.4, 3.7], "Prime Video": [72.4, 12.4, 11.4, 3.9]}, "imdb": {"hist": {"labels": ["1.0-1.5", "1.5-2.0", "2.0-2.5", "2.5-3.0", "3.0-3.5", "3.5-4.0", "4.0-4.5", "4.5-5.0", "5.0-5.5", "5.5-6.0", "6.0-6.5", "6.5-7.0", "7.0-7.5", "7.5-8.0", "8.0-8.5", "8.5-9.0", "9.0-9.5", "9.5-10.0"], "Netflix": [0.0, 0.07, 0.18, 0.51, 0.88, 1.76, 3.12, 5.5, 10.24, 13.98, 18.06, 18.42, 15.05, 7.93, 3.52, 0.73, 0.04, 0.0], "Prime Video": [0.04, 0.2, 0.87, 1.65, 2.85, 4.15, 5.9, 8.62, 11.54, 13.89, 15.28, 14.3, 11.39, 5.88, 2.56, 0.76, 0.12, 0.02]}, "era": {"labels": ["Before 1980", "1980-1999", "2000-2009", "2010-2021"], "Netflix": [6.85, 6.6, 6.6, 6.3], "Prime Video": [6.0, 6.0, 6.0, 5.9]}, "genres": {"labels": ["Action & Adventure", "Animation", "Biography", "Comedy", "Crime", "Documentary", "Drama", "Family"], "Netflix": [6.2, 6.5, 6.8, 6.2, 6.3, 6.9, 6.4, 6.4], "Prime Video": [5.6, 6.2, 6.95, 5.9, 5.7, 7.1, 6.1, 6.3]}, "summary": {"Netflix": {"rated": 2725, "median": 6.3, "mean": 6.23, "share_7_plus": 27.3, "share_below_5": 12.0}, "Prime Video": {"rated": 12301, "median": 6.0, "mean": 5.82, "share_7_plus": 20.7, "share_below_5": 24.3}}}, "origin": {"labels": ["United States", "India", "Other", "Unknown"], "Movie": [38.6, 15.1, 39.1, 7.2], "TV Show": [31.6, 3.0, 50.8, 14.6]}, "type_counts": {"Netflix": [6124, 2673], "Prime Video": [7804, 1854]}};
 let activePage = 1;
 const charts = {};
+
+function destroyChart(id) {
+  if (charts[id]) {
+    charts[id].destroy();
+    delete charts[id];
+  }
+}
+
+function selectedFilters() {
+  return {
+    plat: document.getElementById('platformSlicer').value,
+    typ: document.getElementById('typeSlicer').value
+  };
+}
 
 function switchPage(page) {
   document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  
   document.getElementById('page' + page).classList.add('active');
   document.querySelectorAll('.tab-btn')[page - 1].classList.add('active');
   activePage = page;
@@ -377,19 +388,39 @@ function renderActivePage() {
   if (activePage === 4) renderPage4();
   if (activePage === 5) renderPage5();
   if (activePage === 6) renderPage6();
+  if (activePage === 7) renderPage7();
 }
 
-// Chart Renderers
+function filterDatasets(datasets, plat) {
+  if (plat === 'All') return datasets;
+  return datasets.filter(ds => ds.label.includes(plat));
+}
+
 function renderPage1() {
-  if (charts['chart1_mix']) charts['chart1_mix'].destroy();
-  const ctx1 = document.getElementById('chart1_mix').getContext('2d');
-  charts['chart1_mix'] = new Chart(ctx1, {
+  const { plat, typ } = selectedFilters();
+  const nf = D.kpis['Netflix|' + typ];
+  const pv = D.kpis['Prime Video|' + typ];
+
+  document.getElementById('p1_nf_titles').textContent = (plat === 'Prime Video') ? '—' : nf.titles.toLocaleString();
+  document.getElementById('p1_pv_titles').textContent = (plat === 'Netflix') ? '—' : pv.titles.toLocaleString();
+  document.getElementById('p1_nf_mshare').textContent = (plat === 'Prime Video') ? '—' : nf.movie_share + '%';
+  document.getElementById('p1_pv_mshare').textContent = (plat === 'Netflix') ? '—' : pv.movie_share + '%';
+  document.getElementById('p1_nf_year').textContent = (plat === 'Prime Video') ? '—' : nf.median_year;
+  document.getElementById('p1_pv_year').textContent = (plat === 'Netflix') ? '—' : pv.median_year;
+  document.getElementById('p1_nf_2015').textContent = (plat === 'Prime Video') ? '—' : nf.share_2015_plus + '%';
+  document.getElementById('p1_pv_2015').textContent = (plat === 'Netflix') ? '—' : pv.share_2015_plus + '%';
+
+  destroyChart('chart1_mix');
+  const plats = plat === 'All' ? ['Netflix', 'Prime Video'] : [plat];
+  const mvData = plats.map(p => typ === 'TV Show' ? 0 : D.kpis[p + '|' + typ].movie_share);
+  const tvData = plats.map(p => typ === 'Movie' ? 0 : +(100 - D.kpis[p + '|' + typ].movie_share).toFixed(1));
+  charts['chart1_mix'] = new Chart(document.getElementById('chart1_mix'), {
     type: 'bar',
     data: {
-      labels: ['Netflix', 'Prime Video'],
+      labels: plats,
       datasets: [
-        { label: 'Movies', data: [70, 81], backgroundColor: '#B3261E' },
-        { label: 'TV Shows', data: [30, 19], backgroundColor: '#94A3B8' }
+        { label: 'Movies (%)', data: mvData, backgroundColor: '#B3261E' },
+        { label: 'TV Shows (%)', data: tvData, backgroundColor: '#94A3B8' }
       ]
     },
     options: {
@@ -398,157 +429,174 @@ function renderPage1() {
     }
   });
 
-  if (charts['chart1_period']) charts['chart1_period'].destroy();
-  const ctx2 = document.getElementById('chart1_period').getContext('2d');
-  charts['chart1_period'] = new Chart(ctx2, {
+  destroyChart('chart1_period');
+  const perDS = filterDatasets([
+    { label: 'Netflix (%)', data: D.periods[typ]['Netflix'], backgroundColor: '#B3261E' },
+    { label: 'Prime Video (%)', data: D.periods[typ]['Prime Video'], backgroundColor: '#1F5FA8' }
+  ], plat);
+  charts['chart1_period'] = new Chart(document.getElementById('chart1_period'), {
     type: 'bar',
-    data: {
-      labels: ['Before 1980', '1980-1999', '2000-2009', '2010-2021'],
-      datasets: [
-        { label: 'Netflix (%)', data: [1.1, 4.2, 9.7, 85.0], backgroundColor: '#B3261E' },
-        { label: 'Prime Video (%)', data: [7.9, 10.4, 13.9, 67.8], backgroundColor: '#1F5FA8' }
-      ]
-    },
+    data: { labels: ['Before 1980', '1980-1999', '2000-2009', '2010-2021'], datasets: perDS },
     options: { responsive: true, maintainAspectRatio: false }
   });
 }
 
 function renderPage2() {
-  if (charts['chart2_timeline']) charts['chart2_timeline'].destroy();
-  const ctx1 = document.getElementById('chart2_timeline').getContext('2d');
-  charts['chart2_timeline'] = new Chart(ctx1, {
+  const { plat, typ } = selectedFilters();
+  destroyChart('chart2_timeline');
+  charts['chart2_timeline'] = new Chart(document.getElementById('chart2_timeline'), {
     type: 'line',
     data: {
-      labels: ['1980', '1990', '2000', '2010', '2015', '2017', '2018', '2019', '2020'],
-      datasets: [
-        { label: 'Netflix', data: [12, 45, 120, 480, 1100, 1600, 1850, 2100, 1800], borderColor: '#B3261E', tension: 0.3 },
-        { label: 'Prime Video', data: [80, 160, 320, 750, 1400, 1500, 1650, 1750, 1600], borderColor: '#1F5FA8', tension: 0.3 }
-      ]
+      labels: D.timeline.years,
+      datasets: filterDatasets([
+        { label: 'Netflix', data: D.timeline[typ]['Netflix'], borderColor: '#B3261E', tension: 0.25, pointRadius: 1.5 },
+        { label: 'Prime Video', data: D.timeline[typ]['Prime Video'], borderColor: '#1F5FA8', tension: 0.25, pointRadius: 1.5 }
+      ], plat)
     },
     options: { responsive: true, maintainAspectRatio: false }
   });
 
-  if (charts['chart2_decades']) charts['chart2_decades'].destroy();
-  const ctx2 = document.getElementById('chart2_decades').getContext('2d');
-  charts['chart2_decades'] = new Chart(ctx2, {
+  destroyChart('chart2_decades');
+  charts['chart2_decades'] = new Chart(document.getElementById('chart2_decades'), {
     type: 'bar',
     data: {
-      labels: ['1970s & earlier', '1980s', '1990s', '2000s', '2010s', '2020s'],
-      datasets: [
-        { label: 'Netflix', data: [98, 153, 215, 853, 6140, 1338], backgroundColor: '#B3261E' },
-        { label: 'Prime Video', data: [763, 412, 595, 1342, 5450, 1096], backgroundColor: '#1F5FA8' }
-      ]
+      labels: ['Before 1980', '1980s', '1990s', '2000s', '2010s', '2020s'],
+      datasets: filterDatasets([
+        { label: 'Netflix', data: D.decades[typ]['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video', data: D.decades[typ]['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
     },
     options: { responsive: true, maintainAspectRatio: false }
   });
 }
 
 function renderPage3() {
-  if (charts['chart3_genres']) charts['chart3_genres'].destroy();
-  const ctx = document.getElementById('chart3_genres').getContext('2d');
-  charts['chart3_genres'] = new Chart(ctx, {
+  const { plat, typ } = selectedFilters();
+  destroyChart('chart3_genres');
+  const g = D.genres[typ];
+  charts['chart3_genres'] = new Chart(document.getElementById('chart3_genres'), {
     type: 'bar',
     data: {
-      labels: [
-        'Drama', 'Comedy', 'Action & Adventure', 'Thriller, Crime & Mystery', 
-        'Documentary & Factual', 'Romance', 'Horror', 'Kids, Family & Teen', 
-        'Animation & Anime', 'Reality & Stand-up', 'Sci-Fi & Fantasy'
-      ],
-      datasets: [
-        { label: 'Netflix (%)', data: [36.2, 24.8, 14.2, 12.5, 16.3, 8.4, 4.8, 7.9, 5.2, 7.1, 4.3], backgroundColor: '#B3261E' },
-        { label: 'Prime Video (%)', data: [34.5, 22.1, 20.4, 20.8, 11.2, 6.7, 9.8, 8.2, 6.5, 1.4, 5.8], backgroundColor: '#1F5FA8' }
-      ]
+      labels: g.labels,
+      datasets: filterDatasets([
+        { label: 'Netflix (%)', data: g['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video (%)', data: g['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
     },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
   });
 }
 
 function renderPage4() {
-  if (charts['chart4_movies']) charts['chart4_movies'].destroy();
-  const ctx1 = document.getElementById('chart4_movies').getContext('2d');
-  charts['chart4_movies'] = new Chart(ctx1, {
-    type: 'doughnut',
-    data: {
-      labels: ['Adult (47%)', 'Teen / PG (34%)', 'Kids (18%)', 'Not rated (1%)'],
-      datasets: [{ data: [47, 34, 18, 1], backgroundColor: ['#B3261E', '#E0A030', '#7BAE7F', '#CBD5E1'] }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Netflix Movies' } } }
-  });
-
-  if (charts['chart4_tv']) charts['chart4_tv'].destroy();
-  const ctx2 = document.getElementById('chart4_tv').getContext('2d');
-  charts['chart4_tv'] = new Chart(ctx2, {
-    type: 'doughnut',
-    data: {
-      labels: ['Adult (27%)', 'Teen / PG (43%)', 'Kids (23%)', 'Not rated (7%)'],
-      datasets: [{ data: [27, 43, 23, 7], backgroundColor: ['#1F5FA8', '#E0A030', '#7BAE7F', '#CBD5E1'] }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'Prime Video Movies' } } }
-  });
-}
-
-function renderPage5() {
-  if (charts['chart5_runtime']) charts['chart5_runtime'].destroy();
-  const ctx1 = document.getElementById('chart5_runtime').getContext('2d');
-  charts['chart5_runtime'] = new Chart(ctx1, {
+  const { plat, typ } = selectedFilters();
+  const ageLabels = ['Kids & all ages', 'Teen & PG', 'Adult', 'Not rated'];
+  destroyChart('chart4_bar');
+  charts['chart4_bar'] = new Chart(document.getElementById('chart4_bar'), {
     type: 'bar',
     data: {
-      labels: ['< 60 min', '60-89 min', '90-119 min', '120-149 min', '150+ min'],
-      datasets: [
-        { label: 'Netflix', data: [4.2, 28.5, 48.6, 15.2, 3.5], backgroundColor: '#B3261E' },
-        { label: 'Prime Video', data: [7.8, 38.2, 39.4, 11.8, 2.8], backgroundColor: '#1F5FA8' }
-      ]
+      labels: ageLabels,
+      datasets: filterDatasets([
+        { label: 'Netflix (%)', data: D.ages[typ]['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video (%)', data: D.ages[typ]['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
     },
     options: { responsive: true, maintainAspectRatio: false }
   });
 
-  if (charts['chart5_seasons']) charts['chart5_seasons'].destroy();
-  const ctx2 = document.getElementById('chart5_seasons').getContext('2d');
-  charts['chart5_seasons'] = new Chart(ctx2, {
+  destroyChart('chart4_compare');
+  charts['chart4_compare'] = new Chart(document.getElementById('chart4_compare'), {
     type: 'bar',
     data: {
-      labels: ['1 Season', '2 Seasons', '3-5 Seasons', '6+ Seasons'],
-      datasets: [
-        { label: 'Netflix', data: [67, 16, 13, 4], backgroundColor: '#B3261E' },
-        { label: 'Prime Video', data: [72, 14, 11, 3], backgroundColor: '#1F5FA8' }
-      ]
+      labels: ['Movies (Adult %)', 'TV Shows (Adult %)'],
+      datasets: filterDatasets([
+        { label: 'Netflix', data: [D.ages['Movie']['Netflix'][2], D.ages['TV Show']['Netflix'][2]], backgroundColor: '#B3261E' },
+        { label: 'Prime Video', data: [D.ages['Movie']['Prime Video'][2], D.ages['TV Show']['Prime Video'][2]], backgroundColor: '#1F5FA8' }
+      ], plat)
+    },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { max: 60 } } }
+  });
+}
+
+function renderPage5() {
+  const { plat } = selectedFilters();
+  destroyChart('chart5_runtime');
+  charts['chart5_runtime'] = new Chart(document.getElementById('chart5_runtime'), {
+    type: 'bar',
+    data: {
+      labels: D.runtime.labels,
+      datasets: filterDatasets([
+        { label: 'Netflix (%)', data: D.runtime['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video (%)', data: D.runtime['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  destroyChart('chart5_seasons');
+  charts['chart5_seasons'] = new Chart(document.getElementById('chart5_seasons'), {
+    type: 'bar',
+    data: {
+      labels: D.seasons.labels,
+      datasets: filterDatasets([
+        { label: 'Netflix (%)', data: D.seasons['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video (%)', data: D.seasons['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
     },
     options: { responsive: true, maintainAspectRatio: false }
   });
 }
 
 function renderPage6() {
-  if (charts['chart6_imdb_dist']) charts['chart6_imdb_dist'].destroy();
-  const ctx1 = document.getElementById('chart6_imdb_dist').getContext('2d');
-  charts['chart6_imdb_dist'] = new Chart(ctx1, {
+  const { plat } = selectedFilters();
+  destroyChart('chart6_imdb_dist');
+  charts['chart6_imdb_dist'] = new Chart(document.getElementById('chart6_imdb_dist'), {
     type: 'line',
     data: {
-      labels: ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0'],
-      datasets: [
-        { label: 'Netflix (n=2,725)', data: [1.1, 2.8, 8.1, 24.3, 36.4, 23.0, 4.3], borderColor: '#B3261E', backgroundColor: 'rgba(179,38,30,0.1)', fill: true, tension: 0.3 },
-        { label: 'Prime Video (n=12,301)', data: [3.4, 6.7, 14.2, 28.1, 26.9, 17.2, 3.5], borderColor: '#1F5FA8', backgroundColor: 'rgba(31,95,168,0.1)', fill: true, tension: 0.3 }
-      ]
+      labels: D.imdb.hist.labels,
+      datasets: filterDatasets([
+        { label: 'Netflix (n=2,725)', data: D.imdb.hist['Netflix'], borderColor: '#B3261E', backgroundColor: 'rgba(179,38,30,0.12)', fill: true, tension: 0.25 },
+        { label: 'Prime Video (n=12,301)', data: D.imdb.hist['Prime Video'], borderColor: '#1F5FA8', backgroundColor: 'rgba(31,95,168,0.12)', fill: true, tension: 0.25 }
+      ], plat)
     },
     options: { responsive: true, maintainAspectRatio: false }
   });
 
-  if (charts['chart6_era']) charts['chart6_era'].destroy();
-  const ctx2 = document.getElementById('chart6_era').getContext('2d');
-  charts['chart6_era'] = new Chart(ctx2, {
-    type: 'line',
+  destroyChart('chart6_era');
+  charts['chart6_era'] = new Chart(document.getElementById('chart6_era'), {
+    type: 'bar',
     data: {
-      labels: ['Before 1980', '1980-1999', '2000-2009', '2010-2021'],
-      datasets: [
-        { label: 'Netflix Median IMDb', data: [7.0, 6.5, 6.3, 6.3], borderColor: '#B3261E', borderWidth: 2, pointRadius: 5 },
-        { label: 'Prime Video Median IMDb', data: [6.4, 5.9, 5.8, 6.0], borderColor: '#1F5FA8', borderWidth: 2, pointRadius: 5 }
-      ]
+      labels: D.imdb.genres.labels,
+      datasets: filterDatasets([
+        { label: 'Netflix Median IMDb', data: D.imdb.genres['Netflix'], backgroundColor: '#B3261E' },
+        { label: 'Prime Video Median IMDb', data: D.imdb.genres['Prime Video'], backgroundColor: '#1F5FA8' }
+      ], plat)
     },
-    options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 5.0, max: 7.5 } } }
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { min: 4.5, max: 7.5 } } }
   });
 }
 
-// Initial Render
-renderPage1();
+function renderPage7() {
+  destroyChart('chart7_origin');
+  charts['chart7_origin'] = new Chart(document.getElementById('chart7_origin'), {
+    type: 'bar',
+    data: {
+      labels: D.origin.labels,
+      datasets: [
+        { label: 'Netflix Movies (%)', data: D.origin['Movie'], backgroundColor: '#B3261E' },
+        { label: 'Netflix TV Shows (%)', data: D.origin['TV Show'], backgroundColor: '#E0A030' }
+      ]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { max: 60 } } }
+  });
+}
+
+const params = new URLSearchParams(window.location.search);
+const initPage = parseInt(params.get('page'), 10);
+if (initPage >= 1 && initPage <= 7) {
+  switchPage(initPage);
+} else {
+  renderPage1();
+}
 </script>
 </body>
 </html>

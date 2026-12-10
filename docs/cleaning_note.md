@@ -15,6 +15,8 @@ Script: `src/clean_catalog.py`. Rows in file: 18,475.
 | Titles turned into dates (probably by Excel) | 8 rows kept and flagged (`title_damaged`), not restored. Two of them look like "22-Jul" and "15-Aug". |
 | Runtime in the rating column | 3 Netflix rows fixed (value moved to duration) |
 | Repeated rows (same platform, type, title ignoring case and punctuation, year) | 20 removed, first kept. Examples: Song Of Texas (1943), Girls in Chains (1943), Asintombstonetest-target (2019), Mixed Up (2020) |
+| Newlines inside text fields | Stripped embedded ``/`
+` inside `title`, `director`, `cast`, `country`, `listed_in`, `description` so CSV rows do not split across lines in Power BI or SQL |
 | Rows after cleaning | 18,455: Netflix 6,124 movies + 2,673 TV; Prime Video 7,804 movies + 1,854 TV |
 | Runtime and seasons | parsed from "113 min" and "2 Seasons" into `runtime_min` and `seasons` |
 | Country | first listed country in `country_first`; `origin_group` = India / United States / Other / Unknown; only reliable for Netflix |

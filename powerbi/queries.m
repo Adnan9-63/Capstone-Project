@@ -24,10 +24,11 @@
 // Source: data/processed/catalog_titles.csv
 // -----------------------------------------------------------------------------
 let
-    Source = Csv.Document(File.Contents(FolderPath & "catalog_titles.csv"), [Delimiter=",", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Source = Csv.Document(File.Contents(FolderPath & "catalog_titles.csv"), [Delimiter=",", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
     #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
     #"Changed Types" = Table.TransformColumnTypes(#"Promoted Headers", {
         {"catalog_key", type text},
+        {"show_id", type text},
         {"platform", type text},
         {"type", type text},
         {"title", type text},
@@ -35,6 +36,9 @@ let
         {"title_key", type text},
         {"title_missing", type logical},
         {"title_damaged", type logical},
+        {"director", type text},
+        {"cast", type text},
+        {"country", type text},
         {"country_known", type logical},
         {"country_first", type text},
         {"origin_group", type text},
@@ -43,15 +47,18 @@ let
         {"age_rating_raw", type text},
         {"age_group", type text},
         {"age_order", Int64.Type},
+        {"duration", type text},
         {"runtime_min", type number},
         {"seasons", Int64.Type},
+        {"listed_in", type text},
         {"n_genre_groups", Int64.Type},
         {"release_period", type text},
         {"period_order", Int64.Type},
         {"decade", Int64.Type},
         {"on_both", type logical},
         {"director_known", type logical},
-        {"cast_known", type logical}
+        {"cast_known", type logical},
+        {"description", type text}
     })
 in
     #"Changed Types"
