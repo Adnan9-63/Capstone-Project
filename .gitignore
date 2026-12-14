@@ -20,3 +20,8 @@ reports/*/
 # Private / AI workflow files
 docs/handoff_prompt.md
 docs/alka_handoff.md
+
+# Power BI local desktop cache / user settings (PBIP project)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json

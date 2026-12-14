@@ -174,7 +174,7 @@ chk = [
 chk_md = "\n".join(f"| {a} | {b} |" for a, b in chk)
 pbi = f"""# Power BI dashboard guide
 
-Owner: Md. Adnan. Build the dashboard from the files in `data/processed/`. Assets included in this folder: `dashboard_preview.html` (interactive 7-page dashboard), `measures.dax`, `queries.m`, `theme.json`, and `screenshots/`.
+Owner: Md. Adnan. Build or open the comparative Power BI Project (`OTT_Comparative_Dashboard.pbip` + `.SemanticModel` + `.Report`) from `data/processed/`. Assets included in this folder: `OTT_Comparative_Dashboard.pbip` (open in Power BI Desktop -> Save As `.pbix`), `dashboard_preview.html` (interactive 7-page offline preview), `measures.dax`, `queries.m`, `theme.json`, and `screenshots/`.
 
 ## 1. Load these files (Get data > Text/CSV or paste `powerbi/queries.m`)
 Rename the tables as shown.

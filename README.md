@@ -2,21 +2,21 @@
 
 Capstone-I project, Group 03, IIT Patna.
 
-We compare Netflix and Amazon Prime Video using public Kaggle data (early-2021 snapshots) and present the results in a Power BI dashboard and a website.
+We compare Netflix and Amazon Prime Video using public Kaggle data (early-2021 snapshots) and present the results through reproducible Python statistics, MySQL/SQLite queries, and a 7-page comparative Power BI dashboard (`.pbix` + interactive HTML preview).
 Two data sources are used and kept separate:
 
-- **A, ratings:** `data/raw/ott_cleaned.csv`.  (collected by Ajeet) 15,364 movies with IMDb ratings (movies only).
-- **D, catalog:** `data/raw/Combined_Dataset.csv` (combined by Alka from the Prime and Netflix title files). 18,455 titles after cleaning, movies and TV shows, with type, country, age rating, genre and runtime.
+- **A, ratings:** `data/raw/ott_cleaned.csv` (cleaned by Ajeet on 29 Oct). 15,364 unique movies with IMDb ratings (movies only).
+- **D, catalog:** `data/raw/Combined_Dataset.csv` (sourced and combined by Alka from the Prime and Netflix title files). 18,455 titles after cleaning, movies and TV shows, with type, country, age rating, genre and runtime.
 
 ## Team
 
 | Member | Work |
 |---|---|
-| Kumari Alka Singh | SQL queries and website |
-| Md. Adnan | Statistical analysis of ratings, Power BI dashboard, repository |
-| Fahim Alam | Data cleaning and preparation, presentation |
-| Rathod Ajeet Vinod | Analysis and data collection |
-| Praanshi Agrawal | Feature engineering, project findings, presentation design |
+| Kumari Alka Singh | Combined catalog sourcing (`Combined_Dataset.csv`), MySQL queries (`OTT_Analysis_Queries.sql`), initial Prime & Netflix Power BI drafts |
+| Md. Adnan | Statistical ratings analysis, catalog cleaning pipeline, 24 SQLite verification queries, comparative Power BI dashboard, repository |
+| Fahim Alam | Cleaning pipeline review, initial comparative slides draft, presentation coordination |
+| Rathod Ajeet Vinod | `ott_cleaned.csv` preparation, initial dataset exploration (`netflix_tr2.csv`, `amazon_prime_titles.csv`), End-Sem exploratory report |
+| Praanshi Agrawal | Feature engineering review (genre and age-rating mappings), project findings review |
 
 See `docs/contributions.md` for who prepared and reviewed each file.
 
@@ -44,8 +44,9 @@ python src/dataset_overlap_check.py   # optional: needs data/raw/extra/ (see dat
 | `src/` | Python scripts |
 | `outputs/` | Results (JSON, CSV) and figures for ratings; `outputs/catalog/` for the catalog |
 | `docs/` | Findings, cleaning note, data notes, plan, roles, contributions |
-| `powerbi/` | Dashboard guide (page-by-page, measures, check values) and the .pbix |
-| `sql/`, `site/` | Kumari's SQL queries and website |
+| `powerbi/` | Comparative Power BI assets (`README.md`, `queries.m`, `measures.dax`, `theme.json`, `dashboard_preview.html`, `screenshots/`, and `.pbix`) |
+| `sql/` | Alka's MySQL script (`OTT_Analysis_Queries.sql`) and SQLite verification queries (`queries.sql`, `ott.db`) |
+| `slides/` | Unified 15-slide Group 03 capstone presentation (`.pptx`, `.pdf`) and speaker Q&A guide |
 | `reports/` | Each member's reports (one folder per member) |
 
 ## Main results so far (re-run the scripts to confirm)

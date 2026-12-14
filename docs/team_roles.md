@@ -1,11 +1,11 @@
 # Roles and deliverables (Report 2)
 
-| Person | Role | Deliverables | Due |
+| Person | Role | Deliverables | Status / Notes |
 |---|---|---|---|
-| Kumari Alka Singh | SQL and website | SQL queries on data/processed tables, website that presents the findings, source of the Netflix file in the combined dataset | SQL 22 Nov, site 24 Nov |
-| Md. Adnan | Statistics, Power BI, repository | Ratings analysis, Power BI dashboard (7 pages), repository, number check (Python vs SQL vs Power BI) | Dashboard 24 Nov, numbers 25 Nov |
-| Fahim Alam | Data cleaning and preparation | Review src/clean_catalog.py and docs/cleaning_note.md, confirm the cleaning steps, slides draft | Review 20 Nov, slides 24 Nov |
-| Rathod Ajeet Vinod | Analysis and data collection | Dataset collection (`netflix_tr2.csv`, `amazon_prime_titles.csv`, `ott_cleaned.csv`) and exploratory comparison | Individual report |
-| Praanshi Agrawal | Feature engineering and findings | Review the genre and age-rating mappings in data/mappings/, review docs/findings.md and write the final findings page | Mapping 19 Nov, findings 24 Nov |
+| Kumari Alka Singh | Catalog Sourcing, MySQL & Initial Power BI Drafts | `Combined_Dataset.csv` (`18,475` rows), `sql/OTT_Analysis_Queries.sql`, single-platform Prime & Netflix Power BI drafts | Delivered (`Combined_Dataset.csv` used as Source D) |
+| Md. Adnan | Statistics, Reproducible Cleaning, Comparative Power BI & Repo | `ott_cleaned` statistical tests, `src/` pipeline fixing multiline CSV bugs, `sql/queries.sql` (`24` SQLite checks), comparative Power BI model (`.pbix` + HTML preview), GitHub repo | Delivered & cross-verified |
+| Fahim Alam | Cleaning Pipeline Review & Presentation Lead | Review `src/clean_catalog.py` / `docs/cleaning_note.md`, initial `OTT_Comparative_Analysis_Presentation.pptx` draft, presentation coordination | Delivered & unified into Group 03 deck |
+| Rathod Ajeet Vinod | Dataset Collection, `ott_cleaned.csv` & Exploratory Analysis | Cleaned `ott_cleaned.csv` (`10/29` report), explored `netflix_tr2.csv` + `amazon_prime_titles.csv`, submitted individual End-Sem report | `ott_cleaned.csv` used as Source A |
+| Praanshi Agrawal | Feature Engineering & Findings Review | Review `data/mappings/` (`13` genres, `4` age bands), verify `docs/findings.md` and presentation talking points | Reviewed mappings & key takeaways |
 
 Rules: one owner per task; each person commits their own work under their own name; reports are individual and in your own words; freeze on 25 Nov; fill docs/contributions.md honestly.
