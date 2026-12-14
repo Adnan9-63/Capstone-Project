@@ -1,64 +1,48 @@
 # Comparative Analysis of Different OTT Platforms (Netflix and Amazon Prime Video)
 
-Capstone-I project, Group 03, IIT Patna.
+Capstone-I project, Group 03, Indian Institute of Technology Patna.
 
-We compare Netflix and Amazon Prime Video using public Kaggle data (early-2021 snapshots) and present the results through reproducible Python exploratory analysis, MySQL/SQLite queries, and a 7-page comparative Power BI dashboard (`.pbix`/`.pbip` + interactive HTML preview).
-Two data sources are used and kept separate:
+This repository compares **Netflix** and **Amazon Prime Video** using public early-2021 Kaggle datasets across reproducible Python scripts (`pandas` + `matplotlib`), MySQL and SQLite queries, and a 7-page Power BI Project (`OTT_Comparative_Dashboard.pbip`). Two separate source tracks are preserved and never merged blindly:
 
-- **A, ratings:** `data/raw/ott_cleaned.csv` (cleaned by Ajeet on 29 Oct). 15,364 unique movies with IMDb ratings (movies only).
-- **D, catalog:** `data/raw/Combined_Dataset.csv` (sourced and combined by Alka from the Prime and Netflix title files). 18,455 titles after cleaning, movies and TV shows, with type, country, age rating, genre and runtime.
+- **Source A (IMDb Movie Ratings):** `data/raw/ott_cleaned.csv` (`24,664` genre-split rows -> `15,364` unique movies, `15,026` with IMDb ratings).
+- **Source D (Combined Catalog):** `data/raw/Combined_Dataset.csv` (`18,475` raw rows -> `18,455` cleaned movies & TV shows covering release years, genres, age groups, duration, and countries).
 
-## Team
+## Team Roles (Group 03)
 
-| Member | Work |
+| Member | Role |
 |---|---|
-| Kumari Alka Singh | Combined catalog sourcing (`Combined_Dataset.csv`), MySQL queries (`OTT_Analysis_Queries.sql`), initial Prime & Netflix Power BI drafts |
-| Md. Adnan | IMDb & catalog comparison (`pandas` EDA), catalog cleaning pipeline, 24 SQLite queries, comparative Power BI dashboard, repository |
-| Fahim Alam | Cleaning pipeline review, initial comparative slides draft, presentation coordination |
-| Rathod Ajeet Vinod | `ott_cleaned.csv` preparation, initial dataset exploration (`netflix_tr2.csv`, `amazon_prime_titles.csv`), End-Sem exploratory report |
-| Praanshi Agrawal | Feature engineering review (genre and age-rating mappings), project findings review |
+| **Kumari Alka Singh** | SQL database and queries; combined dataset (`Combined_Dataset.csv`, `sql/OTT_Analysis_Queries.sql`, single-platform Power BI work) |
+| **Md. Adnan** | Analysis of ratings; Power BI dashboards; repository management (`src/`, `sql/queries.sql`, `powerbi/OTT_Comparative_Dashboard.pbip`) |
+| **Fahim Alam** | Data cleaning and preparation; project presentation |
+| **Rathod Ajeet Vinod** | Data collection and analysis for Netflix and Amazon Prime Video (`ott_cleaned.csv`) |
+| **Praanshi Agrawal** | Feature engineering (`data/mappings/`); project findings; presentation work |
 
-See `docs/contributions.md` for who prepared and reviewed each file.
+## How to Run
 
-## How to run
-
-```
+```bash
 pip install -r requirements.txt
-python src/prepare_data.py        # A: one record per movie -> data/processed/titles.csv, genres.csv
-python src/rating_analysis.py     # A: IMDb comparison -> outputs/results.json, outputs/figures/
-python src/more_findings.py       # A: genre-wise, cut-off and other checks -> outputs/more_findings.json
-python src/clean_catalog.py       # D: clean catalog -> data/processed/catalog_*.csv
-python src/catalog_analysis.py    # D: catalog analysis -> outputs/catalog/
-python src/write_docs.py          # findings, cleaning note and Power BI guide -> docs/, powerbi/
-python src/build_database.py      # optional: ott.db for SQL
-python src/dataset_overlap_check.py   # optional: needs data/raw/extra/ (see data/raw/README.md)
+python src/prepare_data.py       # Cleans Source A -> data/processed/titles.csv, genres.csv
+python src/clean_catalog.py      # Cleans Source D -> data/processed/catalog_*.csv
+python src/rating_analysis.py    # Computes IMDb comparisons -> outputs/results.json, outputs/figures/
+python src/catalog_analysis.py   # Computes catalog comparisons -> outputs/catalog/
+python src/build_database.py     # Builds local SQLite database (ott.db) for sql/queries.sql
 ```
 
-## Folders
+## Repository Structure
 
-| Folder | What is in it |
+| Folder | Contents |
 |---|---|
-| `data/raw/` | Original CSV files (never edit) |
-| `data/mappings/` | Genre mapping (13 groups) and age-rating mapping (4 groups). Our proposal, editable. |
-| `data/processed/` | Clean tables used by the analysis, the dashboard and SQL |
-| `src/` | Python scripts |
-| `outputs/` | Results (JSON, CSV) and figures for ratings; `outputs/catalog/` for the catalog |
-| `docs/` | Findings, cleaning note, data notes, plan, roles, contributions |
-| `powerbi/` | Comparative Power BI assets (`README.md`, `queries.m`, `measures.dax`, `theme.json`, `dashboard_preview.html`, `screenshots/`, and `.pbix`) |
-| `sql/` | Alka's MySQL script (`OTT_Analysis_Queries.sql`) and SQLite verification queries (`queries.sql`, `ott.db`) |
-| `slides/` | Unified 15-slide Group 03 capstone presentation (`.pptx`, `.pdf`) and speaker Q&A guide |
-| `reports/` | Each member's reports (one folder per member) |
+| `data/raw/` | Original unedited CSV datasets (`ott_cleaned.csv`, `Combined_Dataset.csv`) |
+| `data/mappings/` | Genre mapping (`13` groups) and age-rating mapping (`4` bands) |
+| `data/processed/` | Cleaned CSV tables consumed by analysis scripts, SQL, and Power BI |
+| `src/` | Five Python scripts covering cleaning, analysis, and SQLite database creation |
+| `outputs/` | Summary JSON/CSV tables and PNG charts (`outputs/figures/` & `outputs/catalog/figures/`) |
+| `sql/` | Alka's MySQL script (`OTT_Analysis_Queries.sql`) and 24 SQLite verification queries (`queries.sql`) |
+| `powerbi/` | Native 7-page Power BI Project (`OTT_Comparative_Dashboard.pbip`), `measures.dax`, `queries.m`, and `screenshots/` |
+| `docs/` | Dataset overview (`data_notes.md`), cleaning log (`cleaning_note.md`), and summary findings (`findings.md`) |
 
-## Main results so far (re-run the scripts to confirm)
+## Key Findings Summary
 
-- **Ratings (A):** Netflix movies are rated slightly higher than Prime Video movies (median IMDb 6.3 vs 6.0; 27.3% vs 20.7% rated 7.0 or higher). The effect is small and appears in every release period.
-- **Catalog (D):** Movies are 70% of Netflix titles and 81% of Prime Video titles. Netflix titles are somewhat newer, its movies are longer (median 98 vs 91 minutes) and it has more adult-rated titles.
-- Full list with limits: `docs/findings.md`.
-
-## Important notes
-
-- The files are early-2021 snapshots and are not specific to India. Results describe the data, not the platforms today.
-- File A has one row per movie-genre pair; always use `titles.csv` for counts.
-- Prime Video country is blank for most titles, so origin is analysed for Netflix only.
-- Ratings exist only for movies in file A. Catalog descriptions and metadata are preserved in `data/processed/catalog_titles.csv`.
-- Data details: `docs/data_notes.md` and `docs/cleaning_note.md`.
+- **Ratings (Source A):** Netflix movies rate higher on average (median IMDb `6.3` vs `6.0`; `27.3%` vs `20.7%` rated `7.0+`), driven largely by Prime Video's larger share below `5.0` (`24.3%` vs `12.0%`), while Prime Video leads in Documentary (`7.1` vs `6.9`).
+- **Catalog (Source D):** Prime Video has more titles (`9,658` vs `8,797`) and a higher movie share (`80.8%` vs `69.6%`). Netflix has newer titles (median `2017` vs `2016`), longer movies (`98` vs `91` minutes), and more Adult-rated content (`46.7%` vs `27.1%` among movies).
+- Detailed breakdown: [docs/findings.md](docs/findings.md).

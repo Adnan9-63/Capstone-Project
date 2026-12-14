@@ -13,10 +13,7 @@
     "share_movies": {
       "Netflix": 0.6961464135500739,
       "Prime Video": 0.8080347898115552
-    },
-    "chi2": 310.7155575300762,
-    "p": 1.5252669903677252e-69,
-    "cramers_v": 0.1297551113468053
+    }
   },
   "years": {
     "all": {
@@ -27,9 +24,7 @@
       "share_2015_plus": {
         "Netflix": 0.7059224735705354,
         "Prime Video": 0.5604680057983019
-      },
-      "p": 4.976788734414851e-22,
-      "rank_biserial": 0.0818617733652447
+      }
     },
     "movies": {
       "median": {
@@ -39,9 +34,7 @@
       "share_2015_plus": {
         "Netflix": 0.6554539516655781,
         "Prime Video": 0.5288313685289595
-      },
-      "p": 1.7647783625962514e-09,
-      "rank_biserial": 0.059178732640080334
+      }
     }
   },
   "release_period_share": {
@@ -138,18 +131,6 @@
     "Prime Video|TV Show|Not rated": 0.07551240560949299,
     "Prime Video|TV Show|Teen and parental guidance": 0.4962243797195254
   },
-  "age_tests": {
-    "Movie": {
-      "chi2": 642.4424732520206,
-      "p": 3.1288840053306397e-140,
-      "cramers_v": 0.21989735149460407
-    },
-    "TV Show": {
-      "chi2": 456.68391082230465,
-      "p": 6.797493139475293e-100,
-      "cramers_v": 0.3229020487151686
-    }
-  },
   "runtime": {
     "n": {
       "Netflix": 6124,
@@ -170,9 +151,7 @@
     "q3": {
       "Netflix": 114.0,
       "Prime Video": 106.0
-    },
-    "p": 2.685364419974383e-88,
-    "rank_biserial": 0.19633019510335026
+    }
   },
   "seasons": {
     "n": {
@@ -190,9 +169,7 @@
     "share_three_plus": {
       "Netflix": 0.17096894874672652,
       "Prime Video": 0.15264293419633226
-    },
-    "p": 0.0005539385445187863,
-    "rank_biserial": 0.04914965306910646
+    }
   },
   "country_known_share": {
     "Netflix": 0.9057633284074116,
@@ -252,8 +229,6 @@
         "share_7_plus": 0.2550561797752809
       }
     ],
-    "india_vs_us_p": 0.4701362950733299,
-    "india_vs_us_r": 0.02514084805354333,
     "linked_movies": 2135,
     "prime_linked_with_known_origin": 186
   }

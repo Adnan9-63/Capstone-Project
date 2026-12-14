@@ -8,7 +8,6 @@ Writes outputs/catalog/catalog_results.json, outputs/catalog/*.csv and outputs/c
 import json, os
 import numpy as np
 import pandas as pd
-from scipy import stats
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -22,32 +21,18 @@ PL = ["Netflix", "Prime Video"]
 COL = {"Netflix": "#B3261E", "Prime Video": "#1F5FA8"}
 res = {}
 
-def cramers_v(table):
-    chi2, p, dof, _ = stats.chi2_contingency(table)
-    n = table.values.sum()
-    return float(chi2), float(p), float(np.sqrt(chi2 / (n * (min(table.shape) - 1))))
-
-def mwu(a, b):
-    """Mann-Whitney U (a = Netflix, b = Prime). Returns p and rank-biserial r (positive: a tends to be higher)."""
-    u, p = stats.mannwhitneyu(a, b, alternative="two-sided")
-    return float(p), float(2 * u / (len(a) * len(b)) - 1)
-
 # ---------------------------------------------------------------- 1 movies vs TV shows
 ct = pd.crosstab(T["platform"], T["type"])
-chi2, p, v = cramers_v(ct)
 res["type_mix"] = {"counts": {pl: {t: int(ct.loc[pl, t]) for t in ct.columns} for pl in PL},
-                   "share_movies": {pl: float(ct.loc[pl, "Movie"] / ct.loc[pl].sum()) for pl in PL},
-                   "chi2": chi2, "p": p, "cramers_v": v}
+                   "share_movies": {pl: float(ct.loc[pl, "Movie"] / ct.loc[pl].sum()) for pl in PL}}
 
 # ---------------------------------------------------------------- 2 release years
 res["years"] = {}
 for label, sub in [("all", T), ("movies", T[T["type"] == "Movie"])]:
     a = sub[sub.platform == "Netflix"]["release_year"].values
     b = sub[sub.platform == "Prime Video"]["release_year"].values
-    pv, r = mwu(a, b)
     res["years"][label] = {"median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
-                           "share_2015_plus": {"Netflix": float((a >= 2015).mean()), "Prime Video": float((b >= 2015).mean())},
-                           "p": pv, "rank_biserial": r}
+                           "share_2015_plus": {"Netflix": float((a >= 2015).mean()), "Prime Video": float((b >= 2015).mean())}}
 ORDER = ["Before 1980", "1980-1999", "2000-2009", "2010-2021"]
 per = pd.crosstab(T["platform"], T["release_period"], normalize="index")[ORDER]
 per.round(4).to_csv(OUT + "/release_period_share.csv")
@@ -68,30 +53,21 @@ ag = T.groupby(["platform", "type", "age_group"]).size().reset_index(name="title
 ag["share"] = [r.titles / den[(r.platform, r.type)] for r in ag.itertuples()]
 ag.round(4).to_csv(OUT + "/age_group_share.csv", index=False)
 res["age_share"] = {f"{r.platform}|{r.type}|{r.age_group}": float(r.share) for r in ag.itertuples()}
-res["age_tests"] = {}
-for t in ["Movie", "TV Show"]:
-    sub = T[(T["type"] == t) & (T.age_group != "Not rated")]
-    c2, pv, vv = cramers_v(pd.crosstab(sub["platform"], sub["age_group"]))
-    res["age_tests"][t] = {"chi2": c2, "p": pv, "cramers_v": vv}
 
 # ---------------------------------------------------------------- 5 runtime and seasons
 mv = T[(T["type"] == "Movie") & T.runtime_min.notna()]
 a = mv[mv.platform == "Netflix"].runtime_min.values; b = mv[mv.platform == "Prime Video"].runtime_min.values
-pv, r = mwu(a, b)
 res["runtime"] = {"n": {"Netflix": int(len(a)), "Prime Video": int(len(b))},
                   "median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
                   "mean": {"Netflix": float(a.mean()), "Prime Video": float(b.mean())},
                   "q1": {"Netflix": float(np.percentile(a, 25)), "Prime Video": float(np.percentile(b, 25))},
-                  "q3": {"Netflix": float(np.percentile(a, 75)), "Prime Video": float(np.percentile(b, 75))},
-                  "p": pv, "rank_biserial": r}
+                  "q3": {"Netflix": float(np.percentile(a, 75)), "Prime Video": float(np.percentile(b, 75))}}
 tv = T[(T["type"] == "TV Show") & T.seasons.notna()]
 a = tv[tv.platform == "Netflix"].seasons.values; b = tv[tv.platform == "Prime Video"].seasons.values
-pv, r = mwu(a, b)
 res["seasons"] = {"n": {"Netflix": int(len(a)), "Prime Video": int(len(b))},
                   "median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
                   "share_one_season": {"Netflix": float((a == 1).mean()), "Prime Video": float((b == 1).mean())},
-                  "share_three_plus": {"Netflix": float((a >= 3).mean()), "Prime Video": float((b >= 3).mean())},
-                  "p": pv, "rank_biserial": r}
+                  "share_three_plus": {"Netflix": float((a >= 3).mean()), "Prime Video": float((b >= 3).mean())}}
 
 # ---------------------------------------------------------------- 6 origin (Netflix only; Prime country is blank for most titles)
 ORIG = ["India", "United States", "Other", "Unknown"]
@@ -111,8 +87,7 @@ for o in ["India", "United States", "Other"]:
     x = nl[nl.origin_group == o].imdb
     rows.append({"origin": o, "n": int(len(x)), "median": float(x.median()), "mean": float(x.mean()), "share_7_plus": float((x >= 7).mean())})
 pd.DataFrame(rows).round(3).to_csv(OUT + "/netflix_imdb_by_origin.csv", index=False)
-pv, r = mwu(nl[nl.origin_group == "India"].imdb.values, nl[nl.origin_group == "United States"].imdb.values)
-res["netflix_imdb_by_origin"] = {"rows": rows, "india_vs_us_p": pv, "india_vs_us_r": r,
+res["netflix_imdb_by_origin"] = {"rows": rows,
                                  "linked_movies": int(LK[(LK.platform == "Netflix")].matched.sum()),
                                  "prime_linked_with_known_origin": int(((LK.platform == "Prime Video") & LK.matched & (LK.origin_group != "Unknown")).sum())}
 
@@ -179,4 +154,4 @@ ax.set_yticks([0, 1]); ax.set_yticklabels(["Netflix movies", "Netflix TV shows"]
 ax.set_xlabel("Share of titles (%), first listed country"); ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.28)); clean(ax)
 fig.tight_layout(); fig.savefig(OUT + "/figures/fig6_netflix_origin.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 
-print(json.dumps({k: res[k] for k in ["type_mix", "years", "runtime", "seasons", "country_known_share", "netflix_known_origin_share", "age_tests", "netflix_imdb_by_origin"]}, indent=1))
+print(json.dumps({k: res[k] for k in ["type_mix", "years", "runtime", "seasons", "country_known_share", "netflix_known_origin_share", "netflix_imdb_by_origin"]}, indent=1))

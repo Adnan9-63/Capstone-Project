@@ -10,7 +10,6 @@ Every number used in the report is written to results.json by this script.
 import sys, os, json
 import numpy as np
 import pandas as pd
-from scipy import stats
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -18,9 +17,7 @@ import matplotlib.pyplot as plt
 CSV = sys.argv[1] if len(sys.argv) > 1 else "data/raw/ott_cleaned.csv"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "outputs"
 os.makedirs(os.path.join(OUT, "figures"), exist_ok=True)
-rng = np.random.default_rng(42)
-B = 10000          # bootstrap resamples
-HIGH = 7.0         # "highly rated" cut-off used by the whole team
+HIGH = 7.0         # "highly rated" cut-off used by the team
 
 # ---------------------------------------------------------------- load and prepare
 raw = pd.read_csv(CSV)
@@ -61,24 +58,45 @@ res["share_since_2010"] = {p: float((grp[p].Year >= 2010).mean()) for p in grp}
 
 # ---------------------------------------------------------------- platform comparison
 a, b = rated["Netflix"].values, rated["Prime Video"].values
-U, p = stats.mannwhitneyu(a, b, alternative="two-sided")
-res["mwu"] = {"U": float(U), "p": float(p),
-              "rank_biserial": float(2 * U / (len(a) * len(b)) - 1),
-              "prob_netflix_higher": float(U / (len(a) * len(b)))}
+res["median_diff"] = float(np.median(a) - np.median(b))
+res["share_diff"] = float((a >= HIGH).mean() - (b >= HIGH).mean())
+res["mean_diff"] = float(a.mean() - b.mean())
 
-def boot_ci(fn, x, y, reps=B):
-    d = np.empty(reps)
-    for i in range(reps):
-        d[i] = fn(rng.choice(x, len(x)), rng.choice(y, len(y)))
-    return [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))]
+# cutoff thresholds and low-rated tail comparison
+res["share_at_least"] = {
+    str(cut): {p: float((rated[p] >= cut).mean()) for p in ["Netflix", "Prime Video"]}
+    for cut in [6.0, 6.5, 7.0, 7.5, 8.0]
+}
+res["share_below_5"] = {p: float((rated[p] < 5.0).mean()) for p in ["Netflix", "Prime Video"]}
 
-res["median_diff"] = {"value": float(np.median(a) - np.median(b)),
-                      "ci": boot_ci(lambda x, y: np.median(x) - np.median(y), a, b)}
-res["share_diff"] = {"value": float((a >= HIGH).mean() - (b >= HIGH).mean()),
-                     "ci": boot_ci(lambda x, y: (x >= HIGH).mean() - (y >= HIGH).mean(), a, b)}
+# common movie genres comparison
+g_df = raw[["platform", "Title", "Year", "Genre", "imdb"]].drop_duplicates(["platform", "Title", "Year", "Genre"])
+common_genres = sorted(set(g_df[g_df.platform == "Netflix"].Genre) & set(g_df[g_df.platform == "Prime Video"].Genre))
+genre_rows = []
+for gen in common_genres:
+    gn = g_df[(g_df.platform == "Netflix") & (g_df.Genre == gen)].imdb.dropna()
+    gp = g_df[(g_df.platform == "Prime Video") & (g_df.Genre == gen)].imdb.dropna()
+    genre_rows.append({
+        "genre": gen,
+        "n_netflix": int(len(gn)),
+        "n_prime": int(len(gp)),
+        "median_netflix": float(gn.median()),
+        "median_prime": float(gp.median()),
+        "mean_netflix": float(gn.mean()),
+        "mean_prime": float(gp.mean()),
+    })
+res["genre_summary"] = genre_rows
 
-res["mean_diff"] = {"value": float(a.mean() - b.mean()),
-                    "ci": boot_ci(lambda x, y: x.mean() - y.mean(), a, b)}
+# movies present on both platforms (same Title & Year)
+both_idx = titles.groupby(["Title", "Year"]).platform.nunique()
+both_pairs = both_idx[both_idx > 1].index
+pv = titles.set_index(["Title", "Year"]).loc[both_pairs].reset_index().pivot_table(
+    index=["Title", "Year"], columns="platform", values="imdb", aggfunc="first"
+)
+res["overlap"] = {
+    "titles": int(len(pv)),
+    "same_rating_share": float((pv["Netflix"] == pv["Prime Video"]).mean()),
+}
 
 # ---------------------------------------------------------------- effect of release era
 era_rows = []
@@ -97,23 +115,8 @@ for e in ERAS:
            "mean_prime": float(xb.mean()) if len(xb) else None,
            "high_netflix": float((xa >= HIGH).mean()) if len(xa) else None,
            "high_prime": float((xb >= HIGH).mean()) if len(xb) else None}
-    if len(xa) >= 30 and len(xb) >= 30:
-        u, pv = stats.mannwhitneyu(xa, xb, alternative="two-sided")
-        row.update({"p": float(pv), "rank_biserial": float(2 * u / (len(xa) * len(xb)) - 1)})
-    else:
-        row.update({"p": None, "rank_biserial": None})
     era_rows.append(row)
 res["era"] = era_rows
-
-# Prime Video re-weighted to Netflix's era mix (direct standardisation)
-w = {r["era"]: r["share_of_netflix"] for r in era_rows}
-std_mean = sum(w[r["era"]] * r["mean_prime"] for r in era_rows if r["mean_prime"] is not None)
-std_high = sum(w[r["era"]] * r["high_prime"] for r in era_rows if r["high_prime"] is not None)
-res["standardised_prime"] = {"mean": float(std_mean), "share_high": float(std_high),
-                             "netflix_mean": res["desc"]["Netflix"]["mean"],
-                             "netflix_share_high": res["desc"]["Netflix"]["share_high"],
-                             "prime_mean": res["desc"]["Prime Video"]["mean"],
-                             "prime_share_high": res["desc"]["Prime Video"]["share_high"]}
 
 # ---------------------------------------------------------------- figures
 plt.rcParams.update({"font.family": "serif", "font.size": 10})

@@ -4,24 +4,17 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
-# Generated database (run src/build_database.py to recreate)
+# Generated SQLite database (recreate locally via python src/build_database.py)
 *.db
 
-# Extra raw data files (too large / not used; put them in data/raw/extra/ locally)
-data/raw/extra/
-
-# OS files
+# Local OS files
 .DS_Store
 Thumbs.db
 
-# Individual reports (submitted on Moodle; not committed to the shared repo)
-reports/*/
+# Local report files
+reports/
 
-# Private / AI workflow files
-docs/handoff_prompt.md
-docs/alka_handoff.md
-
-# Power BI local desktop cache / user settings (PBIP project)
+# Power BI local desktop cache
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
 **/.pbi/editorSettings.json

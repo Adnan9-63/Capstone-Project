@@ -1,8 +1,4 @@
-# Raw data (do not edit)
+# Raw Data (Unedited Source CSVs)
 
-- `ott_cleaned.csv` - cleaned file from the team (24,664 rows, 9 columns), based on the Kaggle dataset "Popular Movies/TV shows from Prime Videos & Netflix", version 3.
-- `extra/` (not uploaded to GitHub; see .gitignore) - the two extra files found by a teammate. Put them here to run `src/dataset_overlap_check.py`:
-  - `amazon_prime_titles.csv` (9,668 rows)
-  - `netflix_tr2.csv` (6,025 rows)
-
-Source and license: add the Kaggle author, link and access date here. [TO ADD]
+- `ott_cleaned.csv` — IMDb movie ratings dataset for Netflix and Amazon Prime Video (`24,664` rows, `9` columns, early-2021 Kaggle snapshot; one row per movie-genre pair).
+- `Combined_Dataset.csv` — Combined Netflix and Amazon Prime Video catalog dataset (`18,475` rows, early-2021 Kaggle snapshot covering movies, TV shows, genres, age ratings, runtime, and countries).

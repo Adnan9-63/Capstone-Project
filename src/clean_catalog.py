@@ -7,10 +7,8 @@ Run from the repository root:
 
 Reads   data/raw/Combined_Dataset.csv, data/mappings/*.csv
 Writes  data/processed/catalog_titles.csv        one row per title
-        data/processed/catalog_genres.csv        one row per title and original genre label
         data/processed/catalog_genre_groups.csv  one row per title and mapped genre group
         data/processed/catalog_imdb_link.csv     IMDb rating for movies that match the IMDb file (optional)
-        outputs/catalog/cleaning_log.json        counts for every step
 """
 import json, os, re
 import numpy as np
@@ -47,7 +45,6 @@ log["rating_cells_with_runtime_fixed"] = int(slip.sum())
 d["k"] = d["title"].map(norm)
 dup = (~d["title_missing"]) & d.duplicated(["platform", "type", "k", "release_year"], keep="first")
 log["repeated_rows_removed"] = int(dup.sum())
-log["repeated_rows_examples"] = d.loc[dup, ["platform", "title", "release_year"]].head(8).values.tolist()
 d = d[~dup].copy()
 log["rows_after_cleaning"] = int(len(d))
 
@@ -118,7 +115,6 @@ cols = ["catalog_key", "show_id", "platform", "type", "title", "release_year", "
         "age_rating_raw", "age_group", "age_order", "duration", "runtime_min", "seasons", "listed_in", "n_genre_groups",
         "release_period", "period_order", "decade", "on_both", "director_known", "cast_known", "description"]
 d[cols].to_csv(f"{OUT}/catalog_titles.csv", index=False)
-g.to_csv(f"{OUT}/catalog_genres.csv", index=False)
 gg.to_csv(f"{OUT}/catalog_genre_groups.csv", index=False)
 
 # --- optional link to the IMDb file (movies only)
@@ -134,8 +130,5 @@ if os.path.exists(link_path):
 
 log["final"] = {"titles": int(len(d)),
                 "by_platform_type": {f"{p}|{t}": int(n) for (p, t), n in d.groupby(["platform", "type"]).size().items()},
-                "genre_rows": int(len(g)), "genre_group_rows": int(len(gg))}
-os.makedirs("outputs/catalog", exist_ok=True)
-with open("outputs/catalog/cleaning_log.json", "w") as f:
-    json.dump(log, f, indent=2)
+                "genre_group_rows": int(len(gg))}
 print(json.dumps(log, indent=2))

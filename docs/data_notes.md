@@ -1,16 +1,17 @@
-# Data notes
+# Data Notes
 
-## The four files we looked at
-| File | Rows | Content | Problems | Use |
+## Active Datasets Kept Separate
+
+| Track | Raw File | Rows (Raw -> Clean) | Scope & Coverage | Main Limitations |
 |---|---|---|---|---|
-| A: ott_cleaned.csv | 24,664 rows = 15,364 movies (Prime 12,605, Netflix 2,759) | IMDb rating, year, genre, platform. Movies only. Early-2021 snapshot. | One row per movie-genre pair. Age rating blank for 59%. Genre labels differ. No vote counts. Rotten Tomatoes column unclear (not used). | Ratings analysis |
-| B: amazon_prime_titles.csv | 9,668 | 7,814 movies, 1,854 TV shows, years 1920 to 2021 | No IMDb. Country filled for only 672 rows. | Now inside D |
-| C: netflix_tr2.csv | 6,025 | 3,857 movies, 2,168 TV shows, years 1951 to 2024, IMDb and votes | Goes to 2024 while Prime stops at 2021. Countries are where a title is available. Only 18% of A's Netflix movies match. | Not used |
-| D: Combined_Dataset.csv (Alka) | 18,475 (18,455 after cleaning) | Prime 9,668 + Netflix 8,807 titles (Netflix half is a different file from C), both to 2021. Type, country, age rating, genre, duration, cast, director. | No IMDb. Prime country blank for 93%. Different genre and age-rating scales. show_id repeats across platforms. 8 titles turned into dates, 2 missing titles, 20 repeated rows. | Catalog analysis |
+| **Source A (Ratings)** | `data/raw/ott_cleaned.csv` | `24,664` rows -> `15,364` unique movies (`2,759` Netflix, `12,605` Prime Video) | Movies with IMDb scores (`15,026` rated) and raw genres (early-2021 snapshot) | One row per movie-genre pair; no TV shows; no runtime or country columns; no IMDb vote counts |
+| **Source D (Catalog)** | `data/raw/Combined_Dataset.csv` | `18,475` -> `18,455` titles (`8,797` Netflix, `9,658` Prime Video) | Movies & TV shows (`1920–2021`) with type, genres, age rating, duration, country, director, cast, and description | No IMDb scores; `93.0%` of Prime Video rows leave `country` blank; platform-specific genre and age-rating tags |
 
-## How they fit
-- A answers quality (IMDb). D answers catalog content (movies vs TV, years, genres, age ratings, runtime, Netflix origin). They are kept as two sources and labelled on every chart.
-- Link (optional): 78% of A's Netflix movies appear in D (2,135 get an IMDb rating after linking), but only about 9% of A's Prime movies do. So IMDb by origin is possible for Netflix only, as an exploratory extra.
+## Why Source A and Source D Are Not Merged Into One Master Table
+- Initial exploratory work tested `netflix_tr2.csv` (extends to `2024`) alongside `amazon_prime_titles.csv` (stops at `2021`), before adopting `Combined_Dataset.csv` (Source D) so both platforms align at early `2021`.
+- Matching movies by normalized `(title, year)` links `78%` of Netflix's Source A movies (`2,135`) but only `15%` of Prime Video's Source D catalog movies (`1,191`). Merging both files would drop most Prime Video titles, so Source A is kept for IMDb ratings and Source D for catalog composition, with `catalog_imdb_link.csv` used only for Netflix origin comparisons.
 
-## Known limits
-Early-2021 snapshots, not specific to India. Subscription pricing is outside the dataset scope. Genre and age-rating mappings are our proposal (data/mappings/). Details of every cleaning step: docs/cleaning_note.md.
+## Scope & Limits
+- Both CSVs are early-2021 global Kaggle snapshots, not live India-specific platform libraries today.
+- Subscription pricing and viewer watch-history counts are not included in these datasets.
+- Genre (`13` groups) and age-rating (`4` bands) mappings live in `data/mappings/`.
