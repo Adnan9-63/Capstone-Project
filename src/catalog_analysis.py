@@ -1,11 +1,12 @@
 """
-Catalog analysis: what is in the Netflix and Prime Video catalogs (movies vs TV, years, genres, age ratings, runtime, origin).
+Catalog analysis: Netflix vs Amazon Prime Video (movies vs TV, years, genres, age groups, runtime, origin).
 
 Run from the repository root (after prepare_data.py and clean_catalog.py):
     python src/catalog_analysis.py
-Writes outputs/catalog/catalog_results.json, outputs/catalog/*.csv and outputs/catalog/figures/*.png
+Writes summary CSVs in outputs/catalog/ and the 3 catalog charts in outputs/catalog/figures/.
 """
-import json, os
+import os
+import re
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -16,142 +17,143 @@ OUT = "outputs/catalog"
 os.makedirs(OUT + "/figures", exist_ok=True)
 T = pd.read_csv("data/processed/catalog_titles.csv")
 GG = pd.read_csv("data/processed/catalog_genre_groups.csv")
-LK = pd.read_csv("data/processed/catalog_imdb_link.csv")
+IT = pd.read_csv("data/processed/titles.csv")
+
 PL = ["Netflix", "Prime Video"]
 COL = {"Netflix": "#B3261E", "Prime Video": "#1F5FA8"}
-res = {}
-
-# ---------------------------------------------------------------- 1 movies vs TV shows
-ct = pd.crosstab(T["platform"], T["type"])
-res["type_mix"] = {"counts": {pl: {t: int(ct.loc[pl, t]) for t in ct.columns} for pl in PL},
-                   "share_movies": {pl: float(ct.loc[pl, "Movie"] / ct.loc[pl].sum()) for pl in PL}}
-
-# ---------------------------------------------------------------- 2 release years
-res["years"] = {}
-for label, sub in [("all", T), ("movies", T[T["type"] == "Movie"])]:
-    a = sub[sub.platform == "Netflix"]["release_year"].values
-    b = sub[sub.platform == "Prime Video"]["release_year"].values
-    res["years"][label] = {"median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
-                           "share_2015_plus": {"Netflix": float((a >= 2015).mean()), "Prime Video": float((b >= 2015).mean())}}
 ORDER = ["Before 1980", "1980-1999", "2000-2009", "2010-2021"]
-per = pd.crosstab(T["platform"], T["release_period"], normalize="index")[ORDER]
-per.round(4).to_csv(OUT + "/release_period_share.csv")
-res["release_period_share"] = {pl: {k: float(per.loc[pl, k]) for k in ORDER} for pl in PL}
+AGE = ["Kids and all ages", "Teen and parental guidance", "Adult", "Not rated"]
+ORIG = ["India", "United States", "Other", "Unknown"]
 
-# ---------------------------------------------------------------- 3 genres (mapped groups)
+def norm_match(s):
+    return re.sub(r"[^a-z0-9]", "", str(s).lower())
+
+# 1. Platform overview (counts, shares, median year, runtime, TV seasons, country filled)
+summary_rows = []
+for pl in PL:
+    sub = T[T["platform"] == pl]
+    mv = sub[(sub["type"] == "Movie") & sub["runtime_min"].notna()]
+    tv = sub[(sub["type"] == "TV Show") & sub["seasons"].notna()]
+    n_movies = int((sub["type"] == "Movie").sum())
+    n_tv = int((sub["type"] == "TV Show").sum())
+    summary_rows.append({
+        "platform": pl,
+        "total_titles": int(len(sub)),
+        "movies": n_movies,
+        "tv_shows": n_tv,
+        "movie_pct": round(n_movies / len(sub) * 100, 1),
+        "tv_show_pct": round(n_tv / len(sub) * 100, 1),
+        "median_release_year": int(sub["release_year"].median()),
+        "pct_2015_or_newer": round(float((sub["release_year"] >= 2015).mean() * 100), 1),
+        "median_movie_runtime_min": int(mv["runtime_min"].median()),
+        "pct_one_season_tv": round(float((tv["seasons"] == 1).mean() * 100), 1),
+        "pct_country_known": round(float(sub["country_known"].mean() * 100), 1),
+    })
+summary_df = pd.DataFrame(summary_rows)
+summary_df.to_csv(OUT + "/catalog_summary.csv", index=False)
+
+# 2. Release periods
+per = pd.crosstab(T["platform"], T["release_period"], normalize="index")[ORDER] * 100
+per.round(1).to_csv(OUT + "/release_period_share.csv")
+
+# 3. Genres (13 mapped groups)
 den = T.groupby(["platform", "type"]).size()
 gs = GG.groupby(["platform", "type", "genre_group"]).size().reset_index(name="titles")
-gs["share"] = [r.titles / den[(r.platform, r.type)] for r in gs.itertuples()]
-gs.round(4).to_csv(OUT + "/genre_group_share.csv", index=False)
-res["genre_share"] = {f"{r.platform}|{r.type}|{r.genre_group}": float(r.share) for r in gs.itertuples()}
-res["no_real_genre_share"] = {f"{pl}|{t}": float(((T.platform == pl) & (T.type == t) & (T.n_genre_groups == 0)).sum() / den[(pl, t)])
-                              for pl in PL for t in ["Movie", "TV Show"]}
+gs["share_pct"] = [round(r.titles / den[(r.platform, r.type)] * 100, 1) for r in gs.itertuples()]
+gs.to_csv(OUT + "/genre_group_share.csv", index=False)
 
-# ---------------------------------------------------------------- 4 age rating groups
-AGE = ["Kids and all ages", "Teen and parental guidance", "Adult", "Not rated"]
+# 4. Age rating bands
 ag = T.groupby(["platform", "type", "age_group"]).size().reset_index(name="titles")
-ag["share"] = [r.titles / den[(r.platform, r.type)] for r in ag.itertuples()]
-ag.round(4).to_csv(OUT + "/age_group_share.csv", index=False)
-res["age_share"] = {f"{r.platform}|{r.type}|{r.age_group}": float(r.share) for r in ag.itertuples()}
+ag["share_pct"] = [round(r.titles / den[(r.platform, r.type)] * 100, 1) for r in ag.itertuples()]
+ag.to_csv(OUT + "/age_group_share.csv", index=False)
 
-# ---------------------------------------------------------------- 5 runtime and seasons
-mv = T[(T["type"] == "Movie") & T.runtime_min.notna()]
-a = mv[mv.platform == "Netflix"].runtime_min.values; b = mv[mv.platform == "Prime Video"].runtime_min.values
-res["runtime"] = {"n": {"Netflix": int(len(a)), "Prime Video": int(len(b))},
-                  "median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
-                  "mean": {"Netflix": float(a.mean()), "Prime Video": float(b.mean())},
-                  "q1": {"Netflix": float(np.percentile(a, 25)), "Prime Video": float(np.percentile(b, 25))},
-                  "q3": {"Netflix": float(np.percentile(a, 75)), "Prime Video": float(np.percentile(b, 75))}}
-tv = T[(T["type"] == "TV Show") & T.seasons.notna()]
-a = tv[tv.platform == "Netflix"].seasons.values; b = tv[tv.platform == "Prime Video"].seasons.values
-res["seasons"] = {"n": {"Netflix": int(len(a)), "Prime Video": int(len(b))},
-                  "median": {"Netflix": float(np.median(a)), "Prime Video": float(np.median(b))},
-                  "share_one_season": {"Netflix": float((a == 1).mean()), "Prime Video": float((b == 1).mean())},
-                  "share_three_plus": {"Netflix": float((a >= 3).mean()), "Prime Video": float((b >= 3).mean())}}
-
-# ---------------------------------------------------------------- 6 origin (Netflix only; Prime country is blank for most titles)
-ORIG = ["India", "United States", "Other", "Unknown"]
+# 5. Country origin (first listed country)
 og = T.groupby(["platform", "type", "origin_group"]).size().reset_index(name="titles")
-og["share"] = [r.titles / den[(r.platform, r.type)] for r in og.itertuples()]
-og.round(4).to_csv(OUT + "/origin_share.csv", index=False)
-res["country_known_share"] = {pl: float(T[T.platform == pl].country_known.mean()) for pl in PL}
-res["origin_share"] = {f"{r.platform}|{r.type}|{r.origin_group}": float(r.share) for r in og.itertuples()}
-kn = T[(T.platform == "Netflix") & T.country_known]
-res["netflix_known_origin_share"] = {t: {o: float((kn[kn["type"] == t].origin_group == o).mean()) for o in ["India", "United States", "Other"]}
-                                     for t in ["Movie", "TV Show"]}
+og["share_pct"] = [round(r.titles / den[(r.platform, r.type)] * 100, 1) for r in og.itertuples()]
+og.to_csv(OUT + "/origin_share.csv", index=False)
 
-# ---------------------------------------------------------------- 7 IMDb for Netflix movies by origin (exploratory, linked subset)
-nl = LK[(LK.platform == "Netflix") & LK.matched & (LK.origin_group != "Unknown")]
-rows = []
+# 6. Linked IMDb check by origin (Netflix movies only)
+mv_cat = T[T["type"] == "Movie"][["platform", "title", "release_year", "origin_group"]].copy()
+mv_cat["match_key"] = mv_cat["title"].map(norm_match) + "|" + mv_cat["release_year"].astype(str)
+it_sub = IT[["platform", "title", "year", "imdb"]].copy()
+it_sub["match_key"] = it_sub["title"].map(norm_match) + "|" + it_sub["year"].astype(str)
+lk = mv_cat.merge(it_sub[["platform", "match_key", "imdb"]], on=["platform", "match_key"], how="left")
+nl = lk[(lk["platform"] == "Netflix") & lk["imdb"].notna() & (lk["origin_group"] != "Unknown")]
+origin_imdb_rows = []
 for o in ["India", "United States", "Other"]:
-    x = nl[nl.origin_group == o].imdb
-    rows.append({"origin": o, "n": int(len(x)), "median": float(x.median()), "mean": float(x.mean()), "share_7_plus": float((x >= 7).mean())})
-pd.DataFrame(rows).round(3).to_csv(OUT + "/netflix_imdb_by_origin.csv", index=False)
-res["netflix_imdb_by_origin"] = {"rows": rows,
-                                 "linked_movies": int(LK[(LK.platform == "Netflix")].matched.sum()),
-                                 "prime_linked_with_known_origin": int(((LK.platform == "Prime Video") & LK.matched & (LK.origin_group != "Unknown")).sum())}
+    x = nl[nl["origin_group"] == o]["imdb"]
+    origin_imdb_rows.append({
+        "origin": o,
+        "linked_movies": int(len(x)),
+        "median_imdb": round(float(x.median()), 2),
+        "mean_imdb": round(float(x.mean()), 2),
+        "pct_7_plus": round(float((x >= 7.0).mean() * 100), 1),
+    })
+pd.DataFrame(origin_imdb_rows).to_csv(OUT + "/netflix_imdb_by_origin.csv", index=False)
 
-with open(OUT + "/catalog_results.json", "w") as f:
-    json.dump(res, f, indent=2)
-
-# ---------------------------------------------------------------- figures
+# 7. Charts used in presentation
 plt.rcParams.update({"font.family": "serif", "font.size": 10})
-def clean(ax): ax.spines[["top", "right"]].set_visible(False)
+def clean(ax):
+    ax.spines[["top", "right"]].set_visible(False)
 
+# Fig 1: Movies vs TV share
 fig, ax = plt.subplots(figsize=(6.2, 2.4))
 for i, pl in enumerate(PL):
-    m = res["type_mix"]["share_movies"][pl]
-    ax.barh(i, m * 100, color=COL[pl], alpha=0.8); ax.barh(i, (1 - m) * 100, left=m * 100, color="#B8BEC4")
-    ax.text(m * 50, i, "Movies %.0f%%" % (m * 100), ha="center", va="center", color="white", fontsize=9)
-    ax.text(m * 100 + (1 - m) * 50, i, "TV %.0f%%" % ((1 - m) * 100), ha="center", va="center", fontsize=9)
-ax.set_yticks([0, 1]); ax.set_yticklabels(PL); ax.set_xlim(0, 100); ax.set_xlabel("Share of titles (%)"); clean(ax)
-fig.tight_layout(); fig.savefig(OUT + "/figures/fig1_type_mix.png", dpi=200); plt.close(fig)
+    m = summary_df.loc[summary_df["platform"] == pl, "movie_pct"].iloc[0]
+    ax.barh(i, m, color=COL[pl], alpha=0.8)
+    ax.barh(i, 100 - m, left=m, color="#B8BEC4")
+    ax.text(m / 2, i, f"Movies {m:.0f}%", ha="center", va="center", color="white", fontsize=9)
+    ax.text(m + (100 - m) / 2, i, f"TV {100 - m:.0f}%", ha="center", va="center", fontsize=9)
+ax.set_yticks([0, 1])
+ax.set_yticklabels(PL)
+ax.set_xlim(0, 100)
+ax.set_xlabel("Share of titles (%)")
+clean(ax)
+fig.tight_layout()
+fig.savefig(OUT + "/figures/fig1_type_mix.png", dpi=200)
+plt.close(fig)
 
-fig, ax = plt.subplots(figsize=(6.4, 3.3)); x = np.arange(4); w = 0.36
-for j, pl in enumerate(PL):
-    ax.bar(x + (j - 0.5) * w, [per.loc[pl, k] * 100 for k in ORDER], w, color=COL[pl], alpha=0.8, label=pl)
-ax.set_xticks(x); ax.set_xticklabels(ORDER); ax.set_ylabel("Share of titles (%)"); ax.legend(frameon=False); clean(ax)
-fig.tight_layout(); fig.savefig(OUT + "/figures/fig2_release_period.png", dpi=200); plt.close(fig)
-
-REAL = [g for g in gs.genre_group.unique() if g != "Other / not a genre"]
+# Fig 3: Genre comparison across Movies & TV Shows
+REAL = [g for g in gs["genre_group"].unique() if g != "Other / not a genre"]
 fig, axes = plt.subplots(1, 2, figsize=(9, 4.4), sharey=True)
 for ax, t in zip(axes, ["Movie", "TV Show"]):
-    sub = gs[(gs["type"] == t) & gs.genre_group.isin(REAL)].pivot(index="genre_group", columns="platform", values="share").reindex(REAL).fillna(0)
+    sub = gs[(gs["type"] == t) & gs["genre_group"].isin(REAL)].pivot(
+        index="genre_group", columns="platform", values="share_pct"
+    ).reindex(REAL).fillna(0)
     sub = sub.loc[sub.sum(axis=1).sort_values().index]
     y = np.arange(len(sub))
     for j, pl in enumerate(PL):
-        ax.barh(y + (j - 0.5) * 0.38, sub[pl] * 100, 0.38, color=COL[pl], alpha=0.8, label=pl)
-    ax.set_yticks(y); ax.set_yticklabels(sub.index); ax.set_title(t + "s"); ax.set_xlabel("Share of titles with the genre (%)"); clean(ax)
+        ax.barh(y + (j - 0.5) * 0.38, sub[pl], 0.38, color=COL[pl], alpha=0.8, label=pl)
+    ax.set_yticks(y)
+    ax.set_yticklabels(sub.index)
+    ax.set_title(t + "s")
+    ax.set_xlabel("Share of titles with the genre (%)")
+    clean(ax)
 axes[0].legend(frameon=False, loc="lower right")
-fig.tight_layout(); fig.savefig(OUT + "/figures/fig3_genres.png", dpi=200); plt.close(fig)
+fig.tight_layout()
+fig.savefig(OUT + "/figures/fig3_genres.png", dpi=200)
+plt.close(fig)
 
-AC = ["#7BAE7F", "#E0B050", "#B3261E", "#B8BEC4"]
-fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.2), sharey=True)
-for ax, t in zip(axes, ["Movie", "TV Show"]):
-    for i, pl in enumerate(PL):
-        left = 0
-        for k, c in zip(AGE, AC):
-            s = res["age_share"].get(f"{pl}|{t}|{k}", 0) * 100
-            ax.barh(i, s, left=left, color=c, label=k if i == 0 and t == "Movie" else None); left += s
-    ax.set_yticks([0, 1]); ax.set_yticklabels(PL); ax.set_xlim(0, 100); ax.set_title(t + "s"); ax.set_xlabel("Share of titles (%)"); clean(ax)
-h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=8)
-fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(OUT + "/figures/fig4_age_groups.png", dpi=200); plt.close(fig)
-
-fig, ax = plt.subplots(figsize=(4.8, 3.3))
-bp = ax.boxplot([mv[mv.platform == pl].runtime_min for pl in PL], patch_artist=True, showfliers=False, medianprops={"color": "black"})
-for patch, pl in zip(bp["boxes"], PL): patch.set_facecolor(COL[pl]); patch.set_alpha(0.6)
-ax.set_xticklabels(PL); ax.set_ylabel("Movie runtime (minutes)"); clean(ax)
-fig.tight_layout(); fig.savefig(OUT + "/figures/fig5_runtime.png", dpi=200); plt.close(fig)
-
+# Fig 6: Netflix country origin
 fig, ax = plt.subplots(figsize=(6.0, 2.8))
+og_lookup = {(r.platform, r.type, r.origin_group): r.share_pct for r in og.itertuples()}
 for i, t in enumerate(["Movie", "TV Show"]):
     left = 0
     for o, c in zip(ORIG, ["#E0A030", "#1F5FA8", "#7BAE7F", "#B8BEC4"]):
-        s = res["origin_share"].get(f"Netflix|{t}|{o}", 0) * 100
-        ax.barh(i, s, left=left, color=c, label=o if i == 0 else None); left += s
-ax.set_yticks([0, 1]); ax.set_yticklabels(["Netflix movies", "Netflix TV shows"]); ax.set_xlim(0, 100)
-ax.set_xlabel("Share of titles (%), first listed country"); ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.28)); clean(ax)
-fig.tight_layout(); fig.savefig(OUT + "/figures/fig6_netflix_origin.png", dpi=200, bbox_inches="tight"); plt.close(fig)
+        s = og_lookup.get(("Netflix", t, o), 0)
+        ax.barh(i, s, left=left, color=c, label=o if i == 0 else None)
+        left += s
+ax.set_yticks([0, 1])
+ax.set_yticklabels(["Netflix movies", "Netflix TV shows"])
+ax.set_xlim(0, 100)
+ax.set_xlabel("Share of titles (%), first listed country")
+ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.28))
+clean(ax)
+fig.tight_layout()
+fig.savefig(OUT + "/figures/fig6_netflix_origin.png", dpi=200, bbox_inches="tight")
+plt.close(fig)
 
-print(json.dumps({k: res[k] for k in ["type_mix", "years", "runtime", "seasons", "country_known_share", "netflix_known_origin_share", "netflix_imdb_by_origin"]}, indent=1))
+print("=== Source D: Catalog Summary ===")
+print(summary_df.to_string(index=False))
+print("\n=== Netflix Linked IMDb by Origin ===")
+print(pd.DataFrame(origin_imdb_rows).to_string(index=False))

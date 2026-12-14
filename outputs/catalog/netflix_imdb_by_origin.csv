@@ -1,4 +1,4 @@
-origin,n,median,mean,share_7_plus
-India,427,6.4,6.237,0.321
-United States,774,6.3,6.233,0.267
-Other,890,6.3,6.234,0.255
+origin,linked_movies,median_imdb,mean_imdb,pct_7_plus
+India,427,6.4,6.24,32.1
+United States,774,6.3,6.23,26.7
+Other,890,6.3,6.23,25.5

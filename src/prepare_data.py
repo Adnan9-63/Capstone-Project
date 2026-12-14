@@ -14,7 +14,7 @@ CSV = sys.argv[1] if len(sys.argv) > 1 else "data/raw/ott_cleaned.csv"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "data/processed"
 
 def norm(s):
-    return re.sub(r"[^a-z0-9]", "", str(s).lower())
+    return re.sub(r"[^a-z0-9]+", "_", str(s).lower()).strip("_")
 
 raw = pd.read_csv(CSV)
 raw = raw.drop(columns=[c for c in raw.columns if c.startswith("Unnamed")], errors="ignore")

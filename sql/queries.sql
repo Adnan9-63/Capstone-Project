@@ -11,8 +11,8 @@
 -- Source A (titles, genres)         = data/raw/ott_cleaned.csv       = ratings, movies only
 -- Source D (catalog_titles, etc.)   = data/raw/Combined_Dataset.csv  = catalog, movies + TV
 --
--- NOTE: SQLite has no MEDIAN function. True medians are in outputs/results.json and
---       outputs/catalog/catalog_results.json (computed by the Python scripts).
+-- NOTE: SQLite has no MEDIAN function. True medians are in outputs/imdb_summary.csv and
+--       outputs/catalog/catalog_summary.csv (computed by the Python scripts).
 -- How to run: open ott.db in DB Browser for SQLite, paste a query and press Run.
 
 -- =============================================================

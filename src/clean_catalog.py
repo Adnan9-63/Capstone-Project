@@ -8,7 +8,6 @@ Run from the repository root:
 Reads   data/raw/Combined_Dataset.csv, data/mappings/*.csv
 Writes  data/processed/catalog_titles.csv        one row per title
         data/processed/catalog_genre_groups.csv  one row per title and mapped genre group
-        data/processed/catalog_imdb_link.csv     IMDb rating for movies that match the IMDb file (optional)
 """
 import json, os, re
 import numpy as np
@@ -116,17 +115,6 @@ cols = ["catalog_key", "show_id", "platform", "type", "title", "release_year", "
         "release_period", "period_order", "decade", "on_both", "director_known", "cast_known", "description"]
 d[cols].to_csv(f"{OUT}/catalog_titles.csv", index=False)
 gg.to_csv(f"{OUT}/catalog_genre_groups.csv", index=False)
-
-# --- optional link to the IMDb file (movies only)
-link_path = f"{OUT}/titles.csv"
-if os.path.exists(link_path):
-    a = pd.read_csv(link_path)[["platform", "title_key", "imdb"]]
-    mv = d[d["type"] == "Movie"][["catalog_key", "platform", "title_key", "origin_group"]]
-    lk = mv.merge(a, on=["platform", "title_key"], how="left")
-    lk["matched"] = lk["imdb"].notna()
-    lk.to_csv(f"{OUT}/catalog_imdb_link.csv", index=False)
-    log["imdb_link"] = {p: {"movies": int((lk.platform == p).sum()), "with_imdb": int(lk[lk.platform == p]["matched"].sum())}
-                        for p in ["Netflix", "Prime Video"]}
 
 log["final"] = {"titles": int(len(d)),
                 "by_platform_type": {f"{p}|{t}": int(n) for (p, t), n in d.groupby(["platform", "type"]).size().items()},

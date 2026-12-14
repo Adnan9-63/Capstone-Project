@@ -1,6 +1,6 @@
 # Power BI dashboard guide
 
-Owner: Md. Adnan. Build or open the comparative Power BI Project (`OTT_Comparative_Dashboard.pbip` + `.SemanticModel` + `.Report`) from `data/processed/`. Assets included in this folder: `OTT_Comparative_Dashboard.pbip` (open directly in Power BI Desktop -> Save As `.pbix`), `measures.dax`, `queries.m`, and `screenshots/` (7 exported page PNGs).
+Owner: Md. Adnan. Open `OTT_Comparative_Dashboard.pbip` directly from the extracted `powerbi/` folder in Power BI Desktop, click **Refresh now** if prompted to load the CSVs from `data/processed/`, and optionally use **File → Save as** to export a single standalone `.pbix` file. Supporting files in this folder: `measures.dax`, `queries.m`, and `screenshots/` (7 exported page PNGs).
 
 ## 1. Load these files (Get data > Text/CSV or paste `powerbi/queries.m`)
 Rename the tables as shown.

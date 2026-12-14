@@ -21,8 +21,8 @@ Queries for the OTT capstone project.
 | Table | Source | Rows | Content |
 |---|---|---|---|
 | `titles` | `data/processed/titles.csv` | 15,364 | One row per movie with IMDb rating |
-| `genres` | `data/processed/genres.csv` | 24,660 | One row per movie-genre pair |
+| `genres` | `data/processed/genres.csv` | 24,602 | One row per movie-genre pair |
 | `catalog_titles` | `data/processed/catalog_titles.csv` | 18,455 | One row per cleaned title (movies + TV, including `description`, `director`, `cast`, `country`) |
 | `catalog_genre_groups` | `data/processed/catalog_genre_groups.csv` | 35,071 | One row per title-genre group |
 
-Note: SQLite has no `MEDIAN` function. True medians are computed in Python (`outputs/results.json` and `outputs/catalog/catalog_results.json`).
+Note: SQLite has no `MEDIAN` function. True medians are computed in Python (`outputs/imdb_summary.csv` and `outputs/catalog/catalog_summary.csv`).
