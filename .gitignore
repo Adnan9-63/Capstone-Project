@@ -13,8 +13,3 @@ Thumbs.db
 
 # Local report files
 reports/
-
-# Power BI local desktop cache
-**/.pbi/cache.abf
-**/.pbi/localSettings.json
-**/.pbi/editorSettings.json

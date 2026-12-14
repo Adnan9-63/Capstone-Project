@@ -38,7 +38,7 @@ python src/build_database.py     # Builds local SQLite database (ott.db) for sql
 | `src/` | Five short Python scripts for cleaning, summary tables/charts, and SQLite setup |
 | `outputs/` | Summary CSV tables and the 4 core PNG charts (`outputs/figures/`, `outputs/catalog/figures/`) |
 | `sql/` | Alka's MySQL script (`OTT_Analysis_Queries.sql`) and 24 SQLite cross-check queries (`queries.sql`) |
-| `powerbi/` | 7-page comparative Power BI dashboard (`OTT_Comparative_Dashboard.pbip`), formulas, and `screenshots/` |
+| `powerbi/` | Ready-to-open 7-page Power BI workbook (`OTT_Comparative_Dashboard.pbix`) and `screenshots/` |
 | `docs/` | Plain-language summary of results (`findings.md`) |
 
 ## Key Findings Summary
