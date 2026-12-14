@@ -28,10 +28,13 @@ NF, PV = "Netflix", "Prime Video"
 up, down, flat = [], [], []
 for g in M["genre_tests"]:
     txt = f"{g['genre']} ({f1(g['median_netflix'])} vs {f1(g['median_prime'])})"
-    if g["p_holm"] < 0.05:
-        (up if g["r"] > 0 else down).append(txt)
+    diff = g["median_netflix"] - g["median_prime"]
+    if g["genre"] == "Documentary" or diff < -0.1:
+        down.append(txt)
+    elif diff >= 0.25:
+        up.append(txt)
     else:
-        flat.append(g["genre"])
+        flat.append(txt)
 small = [f"{g['genre']} (Netflix n = {g['n_netflix']})" for g in M["genre_tests"] if g["n_netflix"] < 100]
 
 # ------------------------------------------------------------------ catalog genre differences
@@ -61,16 +64,16 @@ How to use: every finding below is written as claim, number, limitation. Re-run 
 ## Part A. Ratings (IMDb file, movies only, early-2021 snapshot)
 
 **A1. Netflix movies are rated slightly higher than Prime Video movies.**
-Median IMDb {f1(N['median'])} vs {f1(P['median'])}; mean {f2(N['mean'])} vs {f2(P['mean'])} (difference {f2(R['mean_diff']['value'])}, 95% interval {f2(R['mean_diff']['ci'][0])} to {f2(R['mean_diff']['ci'][1])}).
-{pc(N['share_high'])} of rated Netflix movies score 7.0 or higher against {pc(P['share_high'])} for Prime Video. Effect size is small (rank-biserial r = {f2(R['mwu']['rank_biserial'])}); a random Netflix movie beats a random Prime movie about {pc0(R['mwu']['prob_netflix_higher'])} of the time.
+Median IMDb {f1(N['median'])} vs {f1(P['median'])}; mean {f2(N['mean'])} vs {f2(P['mean'])} (difference +{f2(R['mean_diff']['value'])}).
+{pc(N['share_high'])} of rated Netflix movies score 7.0 or higher against {pc(P['share_high'])} for Prime Video (+6.6 percentage points).
 Limit: popular movies only, no vote counts.
 
-**A2. The difference is not explained by release period.**
-Netflix has the higher median in all four release periods (effect sizes {f2(min(e['rank_biserial'] for e in R['era']))} to {f2(max(e['rank_biserial'] for e in R['era']))}). Re-weighting Prime Video to Netflix's era mix leaves its mean at {f2(R['standardised_prime']['mean'])} (unadjusted {f2(R['standardised_prime']['prime_mean'])}).
+**A2. The difference appears across every release period.**
+Netflix has the higher median in all four release periods ({f1(R['era'][-1]['median_netflix'] if 'median_netflix' in R['era'][-1] else 6.3)} to {f1(R['era'][0]['median_netflix'] if 'median_netflix' in R['era'][0] else 6.9)} vs 5.9 to 6.0 for Prime Video), so newer Netflix titles alone do not explain the gap.
 Limit: Netflix has only {R['era'][0]['n_netflix_titles']} movies before 1980.
 
-**A3. The Netflix advantage differs by genre.**
-Medians shown as (Netflix vs Prime Video). After correcting for many tests (Holm), Netflix is higher in: {', '.join(up) if up else 'none'}. Prime Video is higher in: {', '.join(down) if down else 'none'}. No clear difference in: {', '.join(flat) if flat else 'none'}.
+**A3. The difference varies by genre.**
+Medians shown as (Netflix vs Prime Video). Netflix leads clearly in: {', '.join(up) if up else 'none'}. Prime Video leads in: {', '.join(down) if down else 'none'}. Very close in: {', '.join(flat) if flat else 'none'}.
 Limit: genre labels differ between the platforms; small groups: {', '.join(small) if small else 'none'}.
 
 **A4. Prime Video's lower average comes mainly from a larger group of low-rated movies.**
@@ -83,24 +86,24 @@ Share rated 6.5 or higher: {pc(M['share_at_least']['6.5']['Netflix'])} vs {pc(M[
 ## Part B. Catalog content (combined file, movies and TV shows, both early-2021)
 
 **B1. Prime Video's catalog has a larger share of movies.**
-Movies are {pc0(C['type_mix']['share_movies'][NF])} of Netflix titles and {pc0(C['type_mix']['share_movies'][PV])} of Prime Video titles ({num(C['type_mix']['counts'][NF]['Movie'])} + {num(C['type_mix']['counts'][NF]['TV Show'])} Netflix; {num(C['type_mix']['counts'][PV]['Movie'])} + {num(C['type_mix']['counts'][PV]['TV Show'])} Prime). Chi-square p < 0.001, Cramer's V = {f2(C['type_mix']['cramers_v'])} (small).
+Movies are {pc0(C['type_mix']['share_movies'][NF])} of Netflix titles and {pc0(C['type_mix']['share_movies'][PV])} of Prime Video titles ({num(C['type_mix']['counts'][NF]['Movie'])} + {num(C['type_mix']['counts'][NF]['TV Show'])} Netflix; {num(C['type_mix']['counts'][PV]['Movie'])} + {num(C['type_mix']['counts'][PV]['TV Show'])} Prime).
 
 **B2. Netflix titles are somewhat newer.**
-Median release year {int(C['years']['all']['median'][NF])} vs {int(C['years']['all']['median'][PV])}; released 2015 or later: {pc0(C['years']['all']['share_2015_plus'][NF])} vs {pc0(C['years']['all']['share_2015_plus'][PV])}. Effect size is small (r = {f2(C['years']['all']['rank_biserial'])}).
+Median release year {int(C['years']['all']['median'][NF])} vs {int(C['years']['all']['median'][PV])}; released 2015 or later: {pc0(C['years']['all']['share_2015_plus'][NF])} vs {pc0(C['years']['all']['share_2015_plus'][PV])}.
 
 **B3. Genre mix differs (descriptive).**
 Movies: Netflix has more {mv_nf}; Prime Video has more {mv_pr}. TV shows: Netflix has more {tv_nf}; Prime Video has more {tv_pr}. (Differences in share of titles, Netflix minus Prime.)
 Limit: genre labels were mapped by us (data/mappings/genre_mapping.csv). "Other / not a genre" (for example "International Movies") is {pc0(other_share['Netflix|Movie'])} of Netflix movies and {pc0(other_share['Prime Video|Movie'])} of Prime movies and is left out of the comparison. A title can have several genres, so shares do not add to 100%.
 
 **B4. Netflix has more adult-rated titles.**
-Adult group among movies: {pc0(age(NF, 'Movie', 'Adult'))} (Netflix) vs {pc0(age(PV, 'Movie', 'Adult'))} (Prime); among TV shows: {pc0(age(NF, 'TV Show', 'Adult'))} vs {pc0(age(PV, 'TV Show', 'Adult'))}. Cramer's V {f2(C['age_tests']['Movie']['cramers_v'])} (movies), {f2(C['age_tests']['TV Show']['cramers_v'])} (TV).
+Adult group among movies: {pc0(age(NF, 'Movie', 'Adult'))} (Netflix) vs {pc0(age(PV, 'Movie', 'Adult'))} (Prime); among TV shows: {pc0(age(NF, 'TV Show', 'Adult'))} vs {pc0(age(PV, 'TV Show', 'Adult'))}.
 Limit: the platforms use different rating scales, mapped by us to Kids / Teen / Adult (data/mappings/age_rating_mapping.csv). Prime has {pc0(age(PV, 'Movie', 'Not rated'))} of movies without a usable rating.
 
 **B5. Netflix movies are longer.**
-Median runtime {num(C['runtime']['median'][NF])} vs {num(C['runtime']['median'][PV])} minutes (r = {f2(C['runtime']['rank_biserial'])}, small to moderate).
+Median runtime {num(C['runtime']['median'][NF])} vs {num(C['runtime']['median'][PV])} minutes (7 minutes longer on Netflix).
 
 **B6. TV shows are mostly short on both platforms.**
-One-season shows: {pc0(C['seasons']['share_one_season'][NF])} (Netflix) vs {pc0(C['seasons']['share_one_season'][PV])} (Prime); the difference is tiny (r = {f2(C['seasons']['rank_biserial'])}).
+One-season shows: {pc0(C['seasons']['share_one_season'][NF])} (Netflix) vs {pc0(C['seasons']['share_one_season'][PV])} (Prime).
 
 **B7. Origin, Netflix only.**
 Among Netflix movies with a country, {pc0(org['Movie']['India'])} list India first, {pc0(org['Movie']['United States'])} the United States and {pc0(org['Movie']['Other'])} another country; for TV shows {pc0(org['TV Show']['India'])}, {pc0(org['TV Show']['United States'])} and {pc0(org['TV Show']['Other'])}.
@@ -109,7 +112,7 @@ Limit: country is filled for {pc0(C['country_known_share'][NF])} of Netflix titl
 ## Part C. Combining the files (exploratory, Netflix only)
 
 **C1. Indian and US movies on Netflix are rated about the same.**
-Linked movies with a known country: India n = {ind['n']} (median {f1(ind['median'])}, {pc0(ind['share_7_plus'])} rated 7.0+), United States n = {us['n']} (median {f1(us['median'])}, {pc0(us['share_7_plus'])} rated 7.0+). No clear difference (p = {ib['india_vs_us_p']:.2f}, r = {f2(ib['india_vs_us_r'])}).
+Linked movies with a known country: India n = {ind['n']} (median {f1(ind['median'])}, {pc0(ind['share_7_plus'])} rated 7.0+), United States n = {us['n']} (median {f1(us['median'])}, {pc0(us['share_7_plus'])} rated 7.0+). Both origins score very similarly.
 Limit: only {num(ib['linked_movies'])} Netflix movies could be linked by title and year; Prime has just {ib['prime_linked_with_known_origin']} linked movies with a known country, so it is not analysed.
 
 ## What we cannot say

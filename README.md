@@ -2,7 +2,7 @@
 
 Capstone-I project, Group 03, IIT Patna.
 
-We compare Netflix and Amazon Prime Video using public Kaggle data (early-2021 snapshots) and present the results through reproducible Python statistics, MySQL/SQLite queries, and a 7-page comparative Power BI dashboard (`.pbix` + interactive HTML preview).
+We compare Netflix and Amazon Prime Video using public Kaggle data (early-2021 snapshots) and present the results through reproducible Python exploratory analysis, MySQL/SQLite queries, and a 7-page comparative Power BI dashboard (`.pbix`/`.pbip` + interactive HTML preview).
 Two data sources are used and kept separate:
 
 - **A, ratings:** `data/raw/ott_cleaned.csv` (cleaned by Ajeet on 29 Oct). 15,364 unique movies with IMDb ratings (movies only).
@@ -13,7 +13,7 @@ Two data sources are used and kept separate:
 | Member | Work |
 |---|---|
 | Kumari Alka Singh | Combined catalog sourcing (`Combined_Dataset.csv`), MySQL queries (`OTT_Analysis_Queries.sql`), initial Prime & Netflix Power BI drafts |
-| Md. Adnan | Statistical ratings analysis, catalog cleaning pipeline, 24 SQLite verification queries, comparative Power BI dashboard, repository |
+| Md. Adnan | IMDb & catalog comparison (`pandas` EDA), catalog cleaning pipeline, 24 SQLite queries, comparative Power BI dashboard, repository |
 | Fahim Alam | Cleaning pipeline review, initial comparative slides draft, presentation coordination |
 | Rathod Ajeet Vinod | `ott_cleaned.csv` preparation, initial dataset exploration (`netflix_tr2.csv`, `amazon_prime_titles.csv`), End-Sem exploratory report |
 | Praanshi Agrawal | Feature engineering review (genre and age-rating mappings), project findings review |

@@ -10,7 +10,7 @@ Reports are individual and the committee asks each student about their own work,
 | `Combined_Dataset.csv` (sourcing & combining Netflix + Prime catalogs) | Kumari Alka Singh | Md. Adnan | No |
 | `sql/OTT_Analysis_Queries.sql` (MySQL exploratory queries) | Kumari Alka Singh | Md. Adnan | No |
 | Single-platform Power BI Desktop drafts (Prime PDF & Netflix draft) | Kumari Alka Singh | Md. Adnan | No |
-| `src/prepare_data.py`, `rating_analysis.py`, `more_findings.py` | Md. Adnan | Md. Adnan | Yes (learning Mann-Whitney U, Holm correction, scripting) |
+| `src/prepare_data.py`, `rating_analysis.py`, `more_findings.py` | Md. Adnan | Md. Adnan | Yes (Python pandas grouping, median, share & tail comparison) |
 | `src/clean_catalog.py`, `catalog_analysis.py`, `write_docs.py` | Md. Adnan | Fahim Alam, Md. Adnan | Yes (cleaning & scripting structure) |
 | `data/mappings/genre_mapping.csv`, `age_rating_mapping.csv` | Md. Adnan (proposed) | Praanshi Agrawal | Yes |
 | `docs/findings.md`, `cleaning_note.md`, `data_notes.md` | Md. Adnan | Praanshi Agrawal | Yes (auto-generated from JSON outputs) |
