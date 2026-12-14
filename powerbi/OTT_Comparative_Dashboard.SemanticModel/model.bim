@@ -1,0 +1,559 @@
+{
+  "name": "OTT_Comparative_Model",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "catalog_titles",
+        "columns": [
+          {
+            "name": "catalog_key",
+            "dataType": "string",
+            "sourceColumn": "catalog_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "show_id",
+            "dataType": "string",
+            "sourceColumn": "show_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "platform",
+            "dataType": "string",
+            "sourceColumn": "platform",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title",
+            "dataType": "string",
+            "sourceColumn": "title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "release_year",
+            "dataType": "int64",
+            "sourceColumn": "release_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title_key",
+            "dataType": "string",
+            "sourceColumn": "title_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title_missing",
+            "dataType": "boolean",
+            "sourceColumn": "title_missing",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title_damaged",
+            "dataType": "boolean",
+            "sourceColumn": "title_damaged",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "director",
+            "dataType": "string",
+            "sourceColumn": "director",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast",
+            "dataType": "string",
+            "sourceColumn": "cast",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_known",
+            "dataType": "boolean",
+            "sourceColumn": "country_known",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_first",
+            "dataType": "string",
+            "sourceColumn": "country_first",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "origin_group",
+            "dataType": "string",
+            "sourceColumn": "origin_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "india_any",
+            "dataType": "boolean",
+            "sourceColumn": "india_any",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "us_any",
+            "dataType": "boolean",
+            "sourceColumn": "us_any",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_rating_raw",
+            "dataType": "string",
+            "sourceColumn": "age_rating_raw",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_group",
+            "dataType": "string",
+            "sourceColumn": "age_group",
+            "summarizeBy": "none",
+            "sortByColumn": "age_order"
+          },
+          {
+            "name": "age_order",
+            "dataType": "int64",
+            "sourceColumn": "age_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "duration",
+            "dataType": "string",
+            "sourceColumn": "duration",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "runtime_min",
+            "dataType": "double",
+            "sourceColumn": "runtime_min",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "seasons",
+            "dataType": "int64",
+            "sourceColumn": "seasons",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "listed_in",
+            "dataType": "string",
+            "sourceColumn": "listed_in",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n_genre_groups",
+            "dataType": "int64",
+            "sourceColumn": "n_genre_groups",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "release_period",
+            "dataType": "string",
+            "sourceColumn": "release_period",
+            "summarizeBy": "none",
+            "sortByColumn": "period_order"
+          },
+          {
+            "name": "period_order",
+            "dataType": "int64",
+            "sourceColumn": "period_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "decade",
+            "dataType": "int64",
+            "sourceColumn": "decade",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "on_both",
+            "dataType": "boolean",
+            "sourceColumn": "on_both",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "director_known",
+            "dataType": "boolean",
+            "sourceColumn": "director_known",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cast_known",
+            "dataType": "boolean",
+            "sourceColumn": "cast_known",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Titles",
+            "expression": "COUNTROWS(catalog_titles)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Movies",
+            "expression": "CALCULATE([Titles], catalog_titles[type] = \"Movie\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "TV Shows",
+            "expression": "CALCULATE([Titles], catalog_titles[type] = \"TV Show\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Movie Share",
+            "expression": "DIVIDE([Movies], [Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "TV Show Share",
+            "expression": "DIVIDE([TV Shows], [Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Median Release Year",
+            "expression": "MEDIAN(catalog_titles[release_year])",
+            "formatString": "0"
+          },
+          {
+            "name": "Titles 2015 Plus",
+            "expression": "CALCULATE([Titles], catalog_titles[release_year] >= 2015)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share 2015 Plus",
+            "expression": "DIVIDE([Titles 2015 Plus], [Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Median Movie Runtime",
+            "expression": "CALCULATE(MEDIAN(catalog_titles[runtime_min]), catalog_titles[type] = \"Movie\")",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Average Movie Runtime",
+            "expression": "CALCULATE(AVERAGE(catalog_titles[runtime_min]), catalog_titles[type] = \"Movie\")",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Genre Share",
+            "expression": "DIVIDE(DISTINCTCOUNT(catalog_genre_groups[catalog_key]), [Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Adult Share",
+            "expression": "DIVIDE(CALCULATE([Titles], catalog_titles[age_group] = \"Adult\"), [Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Titles On Both",
+            "expression": "CALCULATE([Titles], catalog_titles[on_both] = TRUE())",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "catalog_titles",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\ADNAN\\\\OneDrive\\\\Projects\\\\ott-capstone\\\\data\\\\processed\\\\catalog_titles.csv\"), [Delimiter=\",\", Columns=32, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Types\" = Table.TransformColumnTypes(#\"Promoted Headers\", {",
+                "        {\"catalog_key\", type text}, {\"show_id\", type text}, {\"platform\", type text},",
+                "        {\"type\", type text}, {\"title\", type text}, {\"release_year\", Int64.Type},",
+                "        {\"title_key\", type text}, {\"title_missing\", type logical}, {\"title_damaged\", type logical},",
+                "        {\"director\", type text}, {\"cast\", type text}, {\"country\", type text},",
+                "        {\"country_known\", type logical}, {\"country_first\", type text}, {\"origin_group\", type text},",
+                "        {\"india_any\", type logical}, {\"us_any\", type logical}, {\"age_rating_raw\", type text},",
+                "        {\"age_group\", type text}, {\"age_order\", Int64.Type}, {\"duration\", type text},",
+                "        {\"runtime_min\", type number}, {\"seasons\", Int64.Type}, {\"listed_in\", type text},",
+                "        {\"n_genre_groups\", Int64.Type}, {\"release_period\", type text}, {\"period_order\", Int64.Type},",
+                "        {\"decade\", Int64.Type}, {\"on_both\", type logical}, {\"director_known\", type logical},",
+                "        {\"cast_known\", type logical}, {\"description\", type text}",
+                "    })",
+                "in",
+                "    #\"Changed Types\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "catalog_genre_groups",
+        "columns": [
+          {
+            "name": "catalog_key",
+            "dataType": "string",
+            "sourceColumn": "catalog_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "platform",
+            "dataType": "string",
+            "sourceColumn": "platform",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "genre_group",
+            "dataType": "string",
+            "sourceColumn": "genre_group",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "catalog_genre_groups",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\ADNAN\\\\OneDrive\\\\Projects\\\\ott-capstone\\\\data\\\\processed\\\\catalog_genre_groups.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Types\" = Table.TransformColumnTypes(#\"Promoted Headers\", {",
+                "        {\"catalog_key\", type text}, {\"platform\", type text}, {\"type\", type text}, {\"genre_group\", type text}",
+                "    })",
+                "in",
+                "    #\"Changed Types\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "imdb_titles",
+        "columns": [
+          {
+            "name": "title_key",
+            "dataType": "string",
+            "sourceColumn": "title_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "platform",
+            "dataType": "string",
+            "sourceColumn": "platform",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title",
+            "dataType": "string",
+            "sourceColumn": "title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "imdb",
+            "dataType": "double",
+            "sourceColumn": "imdb",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "rt",
+            "dataType": "double",
+            "sourceColumn": "rt",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "age_rating",
+            "dataType": "string",
+            "sourceColumn": "age_rating",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "release_period",
+            "dataType": "string",
+            "sourceColumn": "release_period",
+            "summarizeBy": "none",
+            "sortByColumn": "period_order"
+          },
+          {
+            "name": "period_order",
+            "dataType": "int64",
+            "sourceColumn": "period_order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "link",
+            "dataType": "string",
+            "sourceColumn": "link",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "IMDb Total Movies",
+            "expression": "COUNTROWS(imdb_titles)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rated Titles",
+            "expression": "COUNT(imdb_titles[imdb])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Median IMDb",
+            "expression": "MEDIAN(imdb_titles[imdb])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Mean IMDb",
+            "expression": "AVERAGE(imdb_titles[imdb])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "High Rated Count",
+            "expression": "CALCULATE(COUNT(imdb_titles[imdb]), imdb_titles[imdb] >= 7.0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share 7 Plus",
+            "expression": "DIVIDE([High Rated Count], [Rated Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Low Rated Count",
+            "expression": "CALCULATE(COUNT(imdb_titles[imdb]), imdb_titles[imdb] < 5.0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share Below 5",
+            "expression": "DIVIDE([Low Rated Count], [Rated Titles], 0)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Share 8 Plus",
+            "expression": "DIVIDE(CALCULATE(COUNT(imdb_titles[imdb]), imdb_titles[imdb] >= 8.0), [Rated Titles], 0)",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "imdb_titles",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\ADNAN\\\\OneDrive\\\\Projects\\\\ott-capstone\\\\data\\\\processed\\\\titles.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Types\" = Table.TransformColumnTypes(#\"Promoted Headers\", {",
+                "        {\"title_key\", type text}, {\"platform\", type text}, {\"title\", type text},",
+                "        {\"year\", Int64.Type}, {\"imdb\", type number}, {\"rt\", type number},",
+                "        {\"age_rating\", type text}, {\"release_period\", type text}, {\"period_order\", Int64.Type}",
+                "    }),",
+                "    #\"Added Link Column\" = Table.AddColumn(#\"Changed Types\", \"link\", each [platform] & \"|\" & [title_key], type text)",
+                "in",
+                "    #\"Added Link Column\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "imdb_genres",
+        "columns": [
+          {
+            "name": "title_key",
+            "dataType": "string",
+            "sourceColumn": "title_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "platform",
+            "dataType": "string",
+            "sourceColumn": "platform",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "genre",
+            "dataType": "string",
+            "sourceColumn": "genre",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "link",
+            "dataType": "string",
+            "sourceColumn": "link",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "imdb_genres",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\ADNAN\\\\OneDrive\\\\Projects\\\\ott-capstone\\\\data\\\\processed\\\\genres.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Types\" = Table.TransformColumnTypes(#\"Promoted Headers\", {",
+                "        {\"title_key\", type text}, {\"platform\", type text}, {\"genre\", type text}",
+                "    }),",
+                "    #\"Added Link Column\" = Table.AddColumn(#\"Changed Types\", \"link\", each [platform] & \"|\" & [title_key], type text)",
+                "in",
+                "    #\"Added Link Column\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_catalog_titles_genres",
+        "fromTable": "catalog_genre_groups",
+        "fromColumn": "catalog_key",
+        "toTable": "catalog_titles",
+        "toColumn": "catalog_key"
+      },
+      {
+        "name": "rel_imdb_titles_genres",
+        "fromTable": "imdb_genres",
+        "fromColumn": "link",
+        "toTable": "imdb_titles",
+        "toColumn": "link"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"catalog_titles\",\"catalog_genre_groups\",\"imdb_titles\",\"imdb_genres\"]"
+      }
+    ]
+  }
+}

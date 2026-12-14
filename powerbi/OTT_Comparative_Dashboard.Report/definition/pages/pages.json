@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_overview",
+    "p2_mix_years",
+    "p3_genres",
+    "p4_age_ratings",
+    "p5_runtime_seasons",
+    "p6_imdb_ratings",
+    "p7_origin_notes"
+  ],
+  "activePageName": "p1_overview"
+}
