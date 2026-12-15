@@ -8,8 +8,8 @@ This repository compares **Netflix** and **Amazon Prime Video** using **Alka's `
 
 | Member | Role |
 |---|---|
-| **Kumari Alka Singh** | Combined dataset (`Combined_Dataset.csv`); SQL database & MySQL queries (`sql/OTT_Analysis_Queries.sql`); Bingeverse recommender website (`website/`) |
-| **Md. Adnan** | Analysis of age ratings; Power BI dashboard (`powerbi/OTT_Comparative_Dashboard.pbix`); SQLite checks; repository management |
+| **Kumari Alka Singh** | Combined dataset (`Combined_Dataset.csv`); SQL queries (`OTT_Analysis_Queries.sql`); Netflix & Prime Power BI dashboards; Bingeverse website (`website/`) |
+| **Md. Adnan** | Analysis of age ratings; 6-page comparative Power BI dashboard (`OTT_Comparative_Dashboard.pbix`); SQLite checks; repository management |
 | **Fahim Alam** | Data cleaning and preparation review; project presentation |
 | **Rathod Ajeet Vinod** | Initial data collection and exploratory analysis for Netflix and Amazon Prime Video |
 | **Praanshi Agrawal** | Feature engineering (`data/mappings/` genres & age groups); project findings; presentation work |
@@ -35,7 +35,7 @@ Open **`website/index.html`** directly in any browser (click **"Continue with De
 | `src/` | Three Python scripts for cleaning, analysis, and SQLite setup (`clean_catalog.py`, `catalog_analysis.py`, `build_database.py`) |
 | `outputs/catalog/` | Summary CSV tables and PNG charts (`outputs/catalog/figures/`) |
 | `sql/` | Alka's MySQL script (`OTT_Analysis_Queries.sql`) and `11` SQLite verification queries (`queries.sql`) |
-| `powerbi/` | 6-page comparative Power BI workbook (`OTT_Comparative_Dashboard.pbix`) and `screenshots/` |
+| `powerbi/` | Alka's single-platform `.pbix` dashboards (`Amazon_Prime_Dashboard_Alka.pbix`, `Netflix_Dashboard_Alka.pbix`), Adnan's 6-page `OTT_Comparative_Dashboard.pbix`, and `screenshots/` |
 | `website/` | Alka's Bingeverse web recommender (`index.html`, `style.css`, `script.js`, `data.js`) |
 | `docs/` | Plain-language findings summary (`findings.md`) |
 

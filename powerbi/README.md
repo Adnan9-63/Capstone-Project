@@ -1,11 +1,13 @@
-# Power BI Dashboard
+# Power BI Dashboards
 
-Owner: **Md. Adnan** (building on **Kumari Alka Singh's** single-platform Prime and Netflix dashboards).
+This folder includes **Kumari Alka Singh's** two single-platform dashboards and **Md. Adnan's** unified 6-page comparative dashboard, all built on `Combined_Dataset.csv`:
 
-- **`OTT_Comparative_Dashboard.pbix`** — Ready-to-open 6-page interactive Power BI workbook built on Alka's `Combined_Dataset.csv` (`catalog_titles.csv` & `catalog_genre_groups.csv`).
-- **`screenshots/`** — Exported PNG snapshots of all 6 pages (`page1_overview.png` through `page6_origin_notes.png`).
+1. **`OTT_Comparative_Dashboard.pbix`** *(Md. Adnan)* — 6-page side-by-side Netflix vs Amazon Prime Video comparative workbook (`catalog_titles.csv` & `catalog_genre_groups.csv`).
+2. **`Amazon_Prime_Dashboard_Alka.pbix`** *(Kumari Alka Singh)* — Single-platform Amazon Prime Video catalog dashboard.
+3. **`Netflix_Dashboard_Alka.pbix`** *(Kumari Alka Singh)* — Single-platform Netflix catalog dashboard.
+4. **`screenshots/`** — Exported PNG snapshots of all 6 pages of the comparative dashboard (`page1_overview.png` through `page6_origin_notes.png`).
 
-## Dashboard Pages
+## Comparative Dashboard Pages (`OTT_Comparative_Dashboard.pbix`)
 
 | Page | Focus |
 |---|---|
