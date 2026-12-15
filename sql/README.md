@@ -1,28 +1,25 @@
-# SQL (owner: Kumari Alka Singh)
+# SQL Queries (Owner: Kumari Alka Singh)
 
-Queries for the OTT capstone project.
+Queries for the Group 03 OTT capstone project on `Combined_Dataset.csv`.
 
-## Files in this folder
+## Files in This Folder
 
-1. **`OTT_Analysis_Queries.sql`** (Kumari Alka Singh — MySQL):
-   - Creates database `OTT_Analysis` and queries `combined_dataset_` (`Combined_Dataset.csv`, 18,475 raw rows) for total counts, Movie vs TV splits, and platform comparisons.
-2. **`queries.sql`** (Extended SQLite set — 24 queries):
-   - Runs against `ott.db` built from `data/processed/` (`titles`, `genres`, `catalog_titles`, `catalog_genre_groups`).
+1. **`OTT_Analysis_Queries.sql`** (MySQL — Kumari Alka Singh):
+   - Creates database `OTT_Analysis` and queries `combined_dataset_` (`18,475` rows from `Combined_Dataset.csv`) for total titles, Movie vs TV splits, and platform comparisons.
+2. **`queries.sql`** (SQLite — `11` verification queries):
+   - Runs against `ott.db` built from `data/processed/` (`catalog_titles`, `catalog_genre_groups`).
 
-## How to run `queries.sql` (SQLite)
+## How to Run `queries.sql` (SQLite)
 
-1. Install DB Browser for SQLite: https://sqlitebrowser.org/ (free)
-2. From the repo root, run: `python src/build_database.py` — creates `ott.db`
-3. Open `ott.db` in DB Browser for SQLite
-4. Open `sql/queries.sql`, paste queries into the Execute SQL tab and run
+1. Install DB Browser for SQLite: https://sqlitebrowser.org/
+2. From the repo root, run: `python src/build_database.py` (creates `ott.db`)
+3. Open `ott.db` in DB Browser for SQLite and execute the queries in `sql/queries.sql`
 
 ## Tables in `ott.db`
 
-| Table | Source | Rows | Content |
+| Table | Source CSV | Rows | Contents |
 |---|---|---|---|
-| `titles` | `data/processed/titles.csv` | 15,364 | One row per movie with IMDb rating |
-| `genres` | `data/processed/genres.csv` | 24,602 | One row per movie-genre pair |
-| `catalog_titles` | `data/processed/catalog_titles.csv` | 18,455 | One row per cleaned title (movies + TV, including `description`, `director`, `cast`, `country`) |
-| `catalog_genre_groups` | `data/processed/catalog_genre_groups.csv` | 35,071 | One row per title-genre group |
+| `catalog_titles` | `data/processed/catalog_titles.csv` | `18,455` | One row per cleaned title (movies + TV shows, release year, age group, runtime, seasons, origin, description) |
+| `catalog_genre_groups` | `data/processed/catalog_genre_groups.csv` | `35,071` | One row per title-genre group (`13` standardized groups) |
 
-Note: SQLite has no `MEDIAN` function. True medians are computed in Python (`outputs/imdb_summary.csv` and `outputs/catalog/catalog_summary.csv`).
+Note: SQLite has no built-in `MEDIAN` function. Exact medians are computed in Python and saved in `outputs/catalog/catalog_summary.csv`.

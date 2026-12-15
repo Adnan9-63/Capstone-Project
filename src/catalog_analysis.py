@@ -1,12 +1,12 @@
 """
-Catalog analysis: Netflix vs Amazon Prime Video (movies vs TV, years, genres, age groups, runtime, origin).
+Catalog analysis on Alka's Combined_Dataset.csv (Netflix vs Amazon Prime Video):
+movies vs TV shows, release years, genres, age ratings, runtime, TV seasons, and country origin.
 
-Run from the repository root (after prepare_data.py and clean_catalog.py):
+Run from the repository root (after python src/clean_catalog.py):
     python src/catalog_analysis.py
-Writes summary CSVs in outputs/catalog/ and the 3 catalog charts in outputs/catalog/figures/.
+Writes summary CSVs in outputs/catalog/ and figures in outputs/catalog/figures/.
 """
 import os
-import re
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -17,16 +17,12 @@ OUT = "outputs/catalog"
 os.makedirs(OUT + "/figures", exist_ok=True)
 T = pd.read_csv("data/processed/catalog_titles.csv")
 GG = pd.read_csv("data/processed/catalog_genre_groups.csv")
-IT = pd.read_csv("data/processed/titles.csv")
 
 PL = ["Netflix", "Prime Video"]
 COL = {"Netflix": "#B3261E", "Prime Video": "#1F5FA8"}
 ORDER = ["Before 1980", "1980-1999", "2000-2009", "2010-2021"]
 AGE = ["Kids and all ages", "Teen and parental guidance", "Adult", "Not rated"]
 ORIG = ["India", "United States", "Other", "Unknown"]
-
-def norm_match(s):
-    return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
 # 1. Platform overview (counts, shares, median year, runtime, TV seasons, country filled)
 summary_rows = []
@@ -72,26 +68,7 @@ og = T.groupby(["platform", "type", "origin_group"]).size().reset_index(name="ti
 og["share_pct"] = [round(r.titles / den[(r.platform, r.type)] * 100, 1) for r in og.itertuples()]
 og.to_csv(OUT + "/origin_share.csv", index=False)
 
-# 6. Linked IMDb check by origin (Netflix movies only)
-mv_cat = T[T["type"] == "Movie"][["platform", "title", "release_year", "origin_group"]].copy()
-mv_cat["match_key"] = mv_cat["title"].map(norm_match) + "|" + mv_cat["release_year"].astype(str)
-it_sub = IT[["platform", "title", "year", "imdb"]].copy()
-it_sub["match_key"] = it_sub["title"].map(norm_match) + "|" + it_sub["year"].astype(str)
-lk = mv_cat.merge(it_sub[["platform", "match_key", "imdb"]], on=["platform", "match_key"], how="left")
-nl = lk[(lk["platform"] == "Netflix") & lk["imdb"].notna() & (lk["origin_group"] != "Unknown")]
-origin_imdb_rows = []
-for o in ["India", "United States", "Other"]:
-    x = nl[nl["origin_group"] == o]["imdb"]
-    origin_imdb_rows.append({
-        "origin": o,
-        "linked_movies": int(len(x)),
-        "median_imdb": round(float(x.median()), 2),
-        "mean_imdb": round(float(x.mean()), 2),
-        "pct_7_plus": round(float((x >= 7.0).mean() * 100), 1),
-    })
-pd.DataFrame(origin_imdb_rows).to_csv(OUT + "/netflix_imdb_by_origin.csv", index=False)
-
-# 7. Charts used in presentation
+# 6. Charts used in presentation
 plt.rcParams.update({"font.family": "serif", "font.size": 10})
 def clean(ax):
     ax.spines[["top", "right"]].set_visible(False)
@@ -134,6 +111,29 @@ fig.tight_layout()
 fig.savefig(OUT + "/figures/fig3_genres.png", dpi=200)
 plt.close(fig)
 
+# Fig 4: Age rating bands across Movies & TV Shows
+AC = ["#7BAE7F", "#E0B050", "#B3261E", "#B8BEC4"]
+ag_lookup = {(r.platform, r.type, r.age_group): r.share_pct for r in ag.itertuples()}
+fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.2), sharey=True)
+for ax, t in zip(axes, ["Movie", "TV Show"]):
+    for i, pl in enumerate(PL):
+        left = 0
+        for k, c in zip(AGE, AC):
+            s = ag_lookup.get((pl, t, k), 0)
+            ax.barh(i, s, left=left, color=c, label=k if i == 0 and t == "Movie" else None)
+            left += s
+    ax.set_yticks([0, 1])
+    ax.set_yticklabels(PL)
+    ax.set_xlim(0, 100)
+    ax.set_title(t + "s")
+    ax.set_xlabel("Share of titles (%)")
+    clean(ax)
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=8)
+fig.tight_layout(rect=(0, 0.1, 1, 1))
+fig.savefig(OUT + "/figures/fig4_age_groups.png", dpi=200)
+plt.close(fig)
+
 # Fig 6: Netflix country origin
 fig, ax = plt.subplots(figsize=(6.0, 2.8))
 og_lookup = {(r.platform, r.type, r.origin_group): r.share_pct for r in og.itertuples()}
@@ -153,7 +153,7 @@ fig.tight_layout()
 fig.savefig(OUT + "/figures/fig6_netflix_origin.png", dpi=200, bbox_inches="tight")
 plt.close(fig)
 
-print("=== Source D: Catalog Summary ===")
+print("=== Combined_Dataset.csv: Catalog Summary ===")
 print(summary_df.to_string(index=False))
-print("\n=== Netflix Linked IMDb by Origin ===")
-print(pd.DataFrame(origin_imdb_rows).to_string(index=False))
+print("\n=== Age Group Shares (%) ===")
+print(ag.to_string(index=False))

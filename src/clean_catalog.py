@@ -2,7 +2,6 @@
 Clean the combined catalog file (Netflix + Prime Video titles) for the dashboard.
 
 Run from the repository root:
-    python src/prepare_data.py       (first, builds data/processed/titles.csv)
     python src/clean_catalog.py
 
 Reads   data/raw/Combined_Dataset.csv, data/mappings/*.csv
